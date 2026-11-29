@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dr. PhilGoods Laboratory</title>
+<meta name="description" content="Dr. PhilGoods Laboratory Bar & Grill: a neighborly, family-run sports bar and grill on North Dixie Highway in Deerfield Beach, Florida. Open every day 11am to 2am.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Big+Shoulders+Display:wght@700;900&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a warm, dim neighborhood sports bar after dark, with a mad-scientist wink; every word plain and easy to read.
+   IDEA: the bar as a laboratory: full menu as lab cards, each day's special is "today's experiment".
+   PICTURE: the bar's real steampunk lab-machine art piece, redrawn as a toy you can switch on.
+   COLOUR and TYPE: chalkboard/pool-felt green-black + brass + neon red; Big Shoulders scoreboard titles, Atkinson Hyperlegible body.
+   LAYOUT: full-bleed cobalt hero, day-tab experiment board, full menu cards with search, equipment list, visit + accessibility footer. */
+:root{color-scheme:dark;
+--bg:#0d1613;--ink:#eef1ea;--soft:#b6c5bc;--card:#14211c;--line:#2a3f36;
+--cobalt:#e8b85c;--hero:#09110e;--frame:#22322a;--heroInk:#f6ead8;--wood:#4a1a0b;--chalk:#1b2320;
+--tang:#e8b85c;--tangInk:#140e0b;--neon:#ff5a6e;--focus:#ffe08a}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;line-height:1.05;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(46px,8vw,96px);font-weight:900}
+h2{font-size:clamp(34px,5vw,52px);font-weight:900}
+h3{font-size:26px;font-weight:700}
+p{max-width:68ch}
+a{color:var(--cobalt);text-underline-offset:3px;text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:12px;top:-60px;background:var(--tang);color:var(--tangInk);padding:12px 18px;font-weight:700;z-index:10;border-radius:8px}
+.skip:focus{top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+/* header */
+header.top{position:sticky;top:0;z-index:5;background:rgba(9,17,14,.96);color:var(--heroInk);border-bottom:2px solid var(--tang)}
+.bar{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:10px max(5vw,16px)}
+.brand{color:#c9485a;text-shadow:0 0 4px rgba(255,90,110,.25);transition:color .25s,text-shadow .25s;text-decoration:none;font:900 28px/1 "Big Shoulders Display",Impact,sans-serif;display:flex;align-items:center;gap:10px;min-height:44px}
+.brand svg{width:34px;height:34px;filter:none;transform-origin:30% 90%;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.brand:hover,.brand:focus-visible{color:#fff4f5;text-shadow:0 0 4px #ff5a6e,0 0 10px #ff5a6e,0 0 22px rgba(255,42,69,.85),0 0 40px rgba(255,42,69,.5)}
+.brand:hover svg,.brand:focus-visible svg{transform:translateY(-6px) rotate(-22deg)}
+nav ul{display:flex;flex-wrap:wrap;gap:4px;list-style:none;margin:0;padding:0}
+nav a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;font-weight:700}
+nav a:hover{background:rgba(232,184,92,.16)}
+nav a:focus-visible{outline-color:#ffd166}
+.bar .call{margin-left:auto;background:var(--tang);color:var(--tangInk);font-weight:700;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;white-space:nowrap}
+/* hero */
+.hero{position:relative;isolation:isolate;overflow:hidden;color:var(--heroInk);padding-top:clamp(28px,4vw,56px);padding-bottom:0;border-bottom:22px solid var(--wood);box-shadow:inset 0 -5px 8px -2px rgba(0,0,0,.55);
+background:#121212}
+.hero::before{content:"";position:absolute;inset:-24px;z-index:-1;pointer-events:none;
+background:radial-gradient(ellipse 55% 70% at 0% 35%,rgba(255,42,61,.3),transparent 70%),radial-gradient(ellipse 55% 70% at 100% 35%,rgba(255,42,61,.3),transparent 70%),url(media/chalkboard.jpg) center/cover no-repeat;filter:blur(.8px)}
+@media(min-width:1700px),(min-width:1000px) and (min-resolution:1.5dppx){.hero::before{background:radial-gradient(ellipse 55% 70% at 0% 35%,rgba(255,42,61,.3),transparent 70%),radial-gradient(ellipse 55% 70% at 100% 35%,rgba(255,42,61,.3),transparent 70%),url(media/chalkboard-4k.jpg) center/cover no-repeat}}
+@media(max-width:800px){.hero::before{background:radial-gradient(ellipse 55% 70% at 0% 35%,rgba(255,42,61,.3),transparent 70%),radial-gradient(ellipse 55% 70% at 100% 35%,rgba(255,42,61,.3),transparent 70%),url(media/chalkboard-small.jpg) center/cover no-repeat;filter:blur(.6px)}}
+.hero .wrap{position:relative;z-index:1}
+.hero p.chalkline{position:relative;z-index:1;text-align:center;margin:clamp(8px,2vw,20px) auto 0;padding:0 0 clamp(14px,2vw,22px);max-width:none!important;font:700 clamp(30px,4.4vw,54px)/1.1 Caveat,"Segoe Print","Comic Sans MS",cursive;color:#eef1ea;opacity:.7;text-shadow:0 0 1px rgba(255,255,255,.6),0 0 8px rgba(238,241,234,.15);margin-top:clamp(-10px,-1vw,0px);letter-spacing:.5px;filter:url(#chalk2)}
+.intro{background:rgba(12,10,9,.58);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(232,184,92,.28);border-radius:18px;padding:clamp(20px,3vw,36px);margin-bottom:clamp(20px,3vw,40px);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.intro .btns{margin-bottom:0}
+.intro h1{font-size:clamp(42px,6vw,80px)}
+.flask svg.neon{display:block;width:75%;max-width:430px;height:auto;margin:0 auto 6px;overflow:visible}
+.neon .lit{animation:breathe 7s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:1}50%{opacity:.15}}
+.paused .neon .lit{animation-play-state:paused}
+.chalkfield{position:absolute;inset:0;z-index:0;pointer-events:none;font-family:Caveat,"Segoe Print","Comic Sans MS",cursive;font-weight:500;color:#eef1ea;opacity:.18;filter:url(#chalk2) blur(.6px)}
+.chalkfield span{position:absolute;white-space:nowrap;line-height:1}
+.chalkbg{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;filter:blur(1.2px)}
+.hero p:not(.status){text-shadow:0 1px 3px #000,0 0 12px #1b1e1d}
+.hero h1{color:#fff4f5;text-shadow:0 0 6px rgba(255,90,110,.9),0 0 22px rgba(255,90,110,.6),0 0 44px rgba(255,90,110,.35)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px;align-items:center}
+.hero p{font-size:20px;color:var(--ink)}
+.status{display:inline-flex;align-items:center;gap:10px;background:rgba(0,0,0,.55);border:2px solid rgba(232,184,92,.6);padding:8px 16px;border-radius:999px;font-weight:700;margin:0 0 18px}
+.dot{width:14px;height:14px;border-radius:50%;background:#7dffb0;box-shadow:0 0 0 3px rgba(125,255,176,.3)}
+.dot.closed{background:#ffb3b3;box-shadow:none}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 clamp(28px,4vw,56px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid transparent;font-size:17px;cursor:pointer;font-family:inherit}
+.btn.hot{background:var(--tang);color:var(--tangInk)}
+.btn.ghost{border-color:var(--ink);color:var(--ink);background:rgba(0,0,0,.35)}
+.btn{transition:transform .2s ease,box-shadow .2s ease,background-color .2s ease,color .2s ease,border-color .2s ease}
+.btn:hover,.btn:focus-visible{transform:translateY(-3px)}
+.btn.hot:hover,.btn.hot:focus-visible{background:#f6cd78;box-shadow:0 8px 20px rgba(232,184,92,.45),0 0 0 3px rgba(232,184,92,.25)}
+.btn.ghost:hover,.btn.ghost:focus-visible,.btn.ghost2:hover,.btn.ghost2:focus-visible{background:rgba(232,184,92,.18);border-color:var(--tang);color:#fff;box-shadow:0 8px 20px rgba(0,0,0,.35),0 0 14px rgba(232,184,92,.35)}
+.btn:active{transform:translateY(-1px)}
+.flask{position:relative;padding-bottom:8px}
+.flask svg{display:block;width:100%;height:auto;max-height:460px}
+.bub{animation:rise 3.2s linear infinite}
+.glow{animation:flick 6s steps(1) infinite}
+.paused .glow{animation-play-state:paused}
+@keyframes flick{0%,100%{opacity:1}92%{opacity:.55}94%{opacity:1}96%{opacity:.7}}
+.paused .bub{animation-play-state:paused}
+@keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-120px);opacity:0}}
+.pause{position:absolute;right:0;bottom:16px;min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--ink);background:rgba(13,9,7,.8);color:var(--ink);font-weight:700;font-size:15px;font-family:inherit;cursor:pointer}
+.art{display:block;width:100%;height:auto;overflow:visible}
+.art .machine{cursor:pointer}
+.art .cham{transition:fill 1s}
+.art .gl{transition:opacity .6s}
+.art:not(.on) .gl{opacity:.12}
+.art .pipeg{transition:filter .5s}
+.art.hot .pipeg{filter:drop-shadow(0 0 7px #ff7a2e) saturate(1.5) brightness(1.2)}
+.art .sw .h{transform-box:view-box;transform-origin:var(--o);transition:transform .25s}
+.art .sw.on .h{transform:rotate(40deg)}
+.art.on .lamp2{fill:#ffd166;filter:drop-shadow(0 0 4px #ffd166)}
+.art.on .lamp{filter:drop-shadow(0 0 4px #7dffb0)}
+.art .bub2{opacity:0;transition:opacity .8s}
+.art.on .bub2{opacity:1}
+.art .bub2 .bb{transform-box:fill-box;transform-origin:center;animation:rise2 4s linear infinite;animation-play-state:paused}
+.art.on .bub2 .bb{animation-play-state:running}
+.paused .art .bub2 .bb{animation-play-state:paused}
+@keyframes rise2{0%{transform:translate(0,0) scale(.7);opacity:0}6%{opacity:1}25%{transform:translate(1.5px,-28px) scale(.78)}50%{transform:translate(-1.5px,-74px) scale(.9)}75%{transform:translate(1.5px,-136px) scale(1.02)}94%{opacity:.95}100%{transform:translate(0,-208px) scale(1.15);opacity:0}}
+.art.on .lamp{fill:#7dffb0}
+@keyframes pulse{50%{opacity:.6}}
+.paused .art *{animation-play-state:paused!important}
+.artctl{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;margin-top:14px}
+.artctl #b-power{grid-column:2}
+.artctl #pause{grid-column:3;justify-self:start}
+@media(max-width:1100px){.artctl{grid-template-columns:minmax(0,1fr);justify-items:center}.artctl #b-power,.artctl #pause{grid-column:1;justify-self:center}}
+.chip{min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--tang);background:rgba(13,9,7,.75);color:var(--ink);font-weight:700;font-size:15px;font-family:inherit;cursor:pointer}
+.chip[aria-pressed=true]{background:rgba(232,184,92,.28)}
+.chip.hotchip{background:var(--tang);color:var(--tangInk)}
+.chip.hotchip[aria-pressed=true]{background:#ffd98f}
+.arttip{font-size:16px!important;color:var(--soft)!important;margin:10px auto 24px;min-height:5em;text-align:center;max-width:52ch}
+#b-power{min-width:8.5em}
+#pause{min-width:11em}
+/* experiment board */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 10px}
+.tab{min-height:48px;min-width:64px;padding:0 16px;border-radius:12px 12px 0 0;border:2px solid var(--line);border-bottom:0;background:var(--card);color:var(--ink);font-weight:700;font-size:17px;line-height:1.1;font-family:inherit;cursor:pointer;position:relative}
+.tab[aria-selected=true]{background:var(--tang);color:var(--tangInk);border-color:var(--tang)}
+.tab .today{display:block;font-size:13px;font-weight:400;margin-top:3px}
+.pooltable{position:relative;isolation:isolate;padding:26px;border-radius:22px;background:url(media/wood-h.jpg) center top/1200px 200px repeat,#2b140c;box-shadow:0 0 0 2px #1a0905,0 18px 36px rgba(0,0,0,.65)}
+.pooltable::after{content:"";position:absolute;inset:0;border-radius:22px;pointer-events:none;z-index:2;background:linear-gradient(180deg,rgba(255,235,210,.22) 0,rgba(255,235,210,.05) 6px,transparent 14px),linear-gradient(0deg,rgba(0,0,0,.45) 0,transparent 12px);box-shadow:inset 0 0 0 1px rgba(255,220,190,.12)}
+.rail{position:absolute;top:22px;bottom:22px;width:26px;background:url(media/wood-v.jpg) center top/200px 1200px repeat-y;z-index:0}
+.rl{left:0;border-radius:22px 0 0 22px;box-shadow:inset 3px 0 4px rgba(255,235,210,.15)}.rr{right:0;border-radius:0 22px 22px 0;box-shadow:inset -4px 0 6px rgba(0,0,0,.45)}
+.tdeco{position:absolute;inset:0;pointer-events:none;z-index:3}
+.dm{position:absolute;width:8px;height:8px;margin:-4px 0 0 -4px;transform:rotate(45deg);background:linear-gradient(135deg,#d6ccb6,#b3a78e 55%,#8c8068);box-shadow:0 0 0 1px rgba(40,15,5,.6),0 1px 2px rgba(0,0,0,.5)}
+.pk{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;transform:translate(var(--px,22px),var(--py,22px));border-radius:50%;background:radial-gradient(circle at 50% 38%,#000 52%,#0b0b0b 64%,#1d1d1d 70%,#050505 76%);box-shadow:0 0 0 3px #24140c,0 0 0 5px #0d0603,inset 0 6px 8px rgba(0,0,0,.9)}
+.pk[style*="left:100%"]{--px:-22px}.pk[style*="top:100%"]{--py:-22px}
+.pk.mid{width:34px;height:34px;margin:-17px 0 0 -17px;--px:0px;--py:14px}.pk.mid[style*="top:100%"]{--py:-14px}
+.panel{position:relative;z-index:1;border-radius:4px;padding:clamp(28px,3.6vw,46px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;
+background:radial-gradient(ellipse 60% 70% at 50% 42%,rgba(255,248,205,.13),transparent 70%),url(media/felt.jpg) 0 0/256px 256px repeat,#17503a;
+box-shadow:inset 0 0 0 1px #082418,inset 0 0 0 9px #124a31,inset 0 0 0 10px rgba(190,255,220,.10),inset 0 9px 16px 4px rgba(0,0,0,.5),inset 0 0 60px rgba(0,0,0,.4)}
+.panel>*{position:relative;z-index:1}
+.panel>div{background:rgba(6,18,13,.58);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);border:1px solid rgba(232,184,92,.22);border-radius:14px;padding:clamp(16px,2.2vw,26px);box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.big{font:900 clamp(40px,6vw,72px)/1 "Big Shoulders Display",Impact,sans-serif;color:#fff;text-shadow:0 0 1px #fff;margin:0 0 6px}
+.panel h3{color:var(--tang)}
+.lead{font-size:22px;font-weight:700;margin:0 0 6px}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.list li{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:baseline;padding:12px 14px;border-bottom:1px solid rgba(238,241,234,.22)}
+.list .t{font-weight:700;white-space:nowrap}
+.list .tag{grid-column:2;font-size:15px;color:var(--soft)}
+/* menu */
+.mjump{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 4px}
+.mjump a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:700;background:var(--card)}
+.mjump a:hover{border-color:var(--tang)}
+.msearch{margin:16px 0 8px;max-width:560px}
+.msearch label{display:block;font-weight:700;margin-bottom:6px}
+.mqrow{display:flex;gap:10px}
+.mqrow input{flex:1;min-height:48px;font:inherit;font-size:17px;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.mqrow input:focus-visible{border-color:var(--tang)}
+.mqcount{margin:6px 0 0;color:var(--soft);font-size:16px;min-height:1.6em}
+.mgrid{columns:2 440px;column-gap:24px;margin-top:12px}
+.mcard{break-inside:avoid;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:20px 22px;margin:0 0 24px;display:inline-block;width:100%}
+.mcard h3{font-size:32px;color:var(--tang);margin-bottom:10px}
+.mcard h4{font-weight:700;font-size:18px;line-height:1.3;margin:14px 0 4px}
+.mlist{list-style:none;margin:0;padding:0}
+.mi{padding:9px 0;border-bottom:1px dashed var(--line)}
+.mi:last-child{border-bottom:0}
+.mrow{display:flex;align-items:baseline;gap:8px}
+.mn{font-weight:700}
+.dots{flex:1;border-bottom:2px dotted rgba(246,234,216,.3);transform:translateY(-4px);min-width:10px}
+.mrow .pr{flex:none}
+.pr{font-weight:700;color:var(--tang);white-space:nowrap}
+.pr abbr{text-decoration:none}
+.md{display:block;margin:2px 0 0;color:var(--soft);font-size:16px}
+.mnotes{margin:12px 0 0;padding-left:20px;color:var(--soft);font-size:16px}
+.steps{margin:10px 0 0;padding-left:24px;display:grid;gap:10px}
+.steps .pr{margin-left:6px}
+.hh{background:linear-gradient(160deg,#1c2d24,#111c17);border-color:var(--tang)}
+.hhsub{margin:-6px 0 8px;font-weight:700}
+.hhbig{font:900 34px/1.1 "Big Shoulders Display",Impact,sans-serif;margin:0}
+.hhto{margin:14px 0 0;font-weight:700;color:var(--tang)}
+.advisory{font-size:15px;color:var(--soft);margin:4px 0 0}
+.mi[hidden],.mcard[hidden]{display:none}
+.lab{margin-top:28px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;padding:20px;border:2px dashed var(--line);border-radius:16px}
+.lab output{font-size:20px;font-weight:700;flex:1 1 260px}
+/* equipment */
+.gear{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;list-style:none;padding:0;margin:24px 0 0}
+.gear li{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:20px}
+.gear b{display:block;font:900 30px/1.1 "Big Shoulders Display",Impact,sans-serif;color:var(--cobalt);margin-bottom:6px}
+.events{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:24px}
+.ev{background:var(--hero);border:2px solid var(--line);color:var(--ink);border-radius:16px;padding:24px;display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-items:center}
+.ev .when{grid-row:span 2;font:900 44px/1 "Big Shoulders Display",Impact,sans-serif;color:#ffd166;text-align:center;white-space:nowrap}
+.ev h3{margin:0;color:var(--ink)}
+.ev p{margin:0;color:var(--soft)}
+/* visit */
+.front{margin:8px 0 40px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:center}
+.vbox{border:10px solid var(--frame);box-shadow:inset 0 0 0 2px #a8853f,0 10px 30px rgba(0,0,0,.5);border-radius:6px;background:#000;line-height:0}
+.vbox video{width:100%;height:auto;aspect-ratio:16/9;display:block}
+.front figcaption p{margin:0 0 12px}
+.vctl{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.btn.ghost2{border-color:var(--tang);color:var(--ink);background:transparent}
+.btn.ghost2[aria-pressed=true]{background:rgba(232,184,92,.2)}
+video::cue{background:rgba(0,0,0,.85);color:#fff;font-size:1.05em}
+
+.visit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px}
+.visit address{font-style:normal;font-size:20px}
+.visit dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 16px}
+.visit dt{font-weight:700}.visit dd{margin:0}
+.a11y{background:var(--card);border-top:2px solid var(--line)}
+footer{background:var(--hero);color:var(--ink);border-top:2px solid var(--tang);padding:28px max(5vw,16px);font-size:16px}
+footer a{color:var(--tang)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+@media(max-width:760px){.hero .wrap,.panel,.front{grid-template-columns:minmax(0,1fr)}.flask{width:100%}.bar .call{margin-left:0}.ev{grid-template-columns:minmax(0,1fr)}.ev .when{grid-row:auto;text-align:left}}
+@media(max-width:700px){header.top{position:static}}
+@media(max-width:700px){.pk.mid[style*="top:0%"]{left:0!important;top:50%!important;--px:14px;--py:0px}.pk.mid[style*="top:100%"]{left:100%!important;top:50%!important;--px:-14px;--py:0px}.dm[style*="top:50%"]{display:none}.pooltable .panel{padding:30px 22px}}
+.social{display:inline-flex;align-items:center;min-height:44px;min-width:44px;border-radius:10px;transition:transform .2s}
+.social img{width:34px;height:34px;display:none}
+.social.has-icon img{display:block}.social.has-icon .social-fb{display:none}
+.social.has-icon:hover,.social.has-icon:focus-visible{transform:translateY(-2px) scale(1.08)}
+.visit dd{display:flex;align-items:center}
+.art .smoke{opacity:0;transition:opacity 1s}
+.art.on .smoke{opacity:1}
+.art .pf{transform-box:fill-box;transform-origin:center;opacity:0;animation:smokeL 6s cubic-bezier(.2,.6,.4,1) infinite;animation-play-state:paused}
+.art .pfR{animation-name:smokeR}
+.art.on .pf{animation-play-state:running}
+.paused .art .pf{animation-play-state:paused}
+@keyframes smokeL{0%{transform:translate(0,0) scale(.3);opacity:0}8%{transform:translate(-4px,6px) scale(.6);opacity:.9}22%{transform:translate(-12px,10px) scale(1)}40%{transform:translate(-18px,-4px) scale(1.6);opacity:.75}60%{transform:translate(-14px,-28px) scale(2.3);opacity:.5}80%{transform:translate(-22px,-52px) scale(3)}100%{transform:translate(-18px,-80px) scale(3.8);opacity:0}}
+@keyframes smokeR{0%{transform:translate(0,0) scale(.3);opacity:0}8%{transform:translate(4px,6px) scale(.6);opacity:.9}22%{transform:translate(12px,10px) scale(1)}40%{transform:translate(18px,-4px) scale(1.6);opacity:.75}60%{transform:translate(14px,-28px) scale(2.3);opacity:.5}80%{transform:translate(22px,-52px) scale(3)}100%{transform:translate(18px,-80px) scale(3.8);opacity:0}}
+@keyframes twist{0%{transform:rotate(-35deg)}100%{transform:rotate(35deg)}}
+.art .valve .h{transform-box:view-box;transform-origin:var(--o)}
+.art .kb{transition:transform .3s}
+.art.on .kb{animation:pushin 1.4s ease-in-out infinite}
+@keyframes pushin{0%,55%,100%{transform:translateY(0)}20%,35%{transform:translateY(2.6px)}}
+.art .tog{transform-box:view-box;transform-origin:258px 279px}
+.art.on .tog{animation:flip 1.8s steps(1) infinite}
+@keyframes flip{0%{transform:rotate(0)}50%{transform:rotate(70deg)}}
+.art .dptr,.art .kptr{transform-box:view-box;transform-origin:0 0}
+.art.on .dptr{animation:spin 3.2s linear infinite}
+.art.on .kptr{animation:spin 2.2s ease-in-out infinite alternate}
+.art.on .knurl{animation:knurl .6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes knurl{to{stroke-dashoffset:-2.6}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="#top" aria-label="Dr. PhilGoods home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9 8h20l-2 28H11z" fill="#e8b85c" stroke="#f6ead8" stroke-width="2"/><path d="M8 4c4-2 7 1 10-1s7 2 12 0v7H8z" fill="#fff4e0"/><path d="M29 14h4a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-5" fill="none" stroke="#f6ead8" stroke-width="2.5"/></svg>
+      Dr. PhilGoods
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#specials">Specials</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#games">Games &amp; events</a></li>
+        <li><a href="#visit">Visit</a></li>
+      </ul>
+    </nav>
+    <a class="call" href="tel:+19547816209">Call (954) 781-6209</a>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<section class="band hero" id="top" aria-labelledby="h-title">
+  <svg class="chalkbg" aria-hidden="true" focusable="false" viewBox="0 0 1300 800" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <filter id="dust2" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".004 .012" numOctaves="4" seed="9" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .85  0 0 0 0 .88  0 0 0 0 .86  0 0 0 .5 -.2"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+      <filter id="chalk2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="2" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="2.5" result="d"/><feColorMatrix in="t" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -1.3 1.25" result="g"/><feComposite in="d" in2="g" operator="in"/></filter>
+    </defs>
+    <g filter="url(#chalk2)" fill="#eef1ea" stroke="#eef1ea" font-family="Caveat,'Segoe Print','Comic Sans MS',cursive" opacity=".18">
+      <g class="ck"><g fill="none" stroke-width="3"><path d="M1100 175V30M1094 44l6-12 6 12M1100 175H1290M1276 169l14 6-14 6"/><path d="M1126 42Q1146 130 1260 160"/><path d="M1126 42L1170 82Q1210 132 1260 160"/></g><text x="1110" y="40" font-size="22" font-weight="500">1</text><text x="1172" y="76" font-size="22" font-weight="500">2</text><text x="1266" y="162" font-size="22" font-weight="500">3</text><text x="1108" y="118" font-size="22" font-weight="500">4</text></g>
+    </g>
+  </svg>
+  <div class="chalkfield" id="chalkfield" aria-hidden="true"></div>
+    <div class="wrap">
+    <div class="intro">
+      <p class="status" id="status"><span class="dot" aria-hidden="true"></span><span>Open every day, 11am to 2am</span></p>
+      <h1 id="h-title">Dr. PhilGoods Laboratory Bar &amp; Grill</h1>
+      <p>A neighborly sports bar and grill, run by a local family. Over 30 TVs, NFL Sunday Ticket, a Tiki Hut patio, cold drinks, hot wings and a new experiment on special every day of the week.</p>
+      <div class="btns">
+        <a class="btn hot" href="#specials">See today's special</a>
+        <a class="btn ghost" href="#menu">View the menu</a>
+        <a class="btn ghost" href="#visit">Get directions</a>
+      </div>
+    </div>
+    <div class="flask" id="flask">
+      <svg class="neon" viewBox="30 24 300 102" role="img" aria-labelledby="neon-t">
+        <title id="neon-t">Red neon sign that reads Cold Beer</title>
+        <defs>
+          <g id="ns"><rect x="50" y="40" width="260" height="70" rx="15"/>
+            <text x="180" y="93" text-anchor="middle" font-family="'Big Shoulders Display',Impact,sans-serif" font-weight="700" font-size="46" textLength="214" lengthAdjust="spacingAndGlyphs">COLD BEER</text></g>
+          <filter id="nglow" x="-20%" y="-50%" width="140%" height="200%">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="1" result="b1"/>
+            <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="b2"/>
+            <feGaussianBlur in="SourceGraphic" stdDeviation="8" result="b3"/>
+            <feColorMatrix in="b3" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .45 0" result="b3s"/>
+            <feColorMatrix in="b2" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .7 0" result="b2s"/>
+            <feMerge><feMergeNode in="b3s"/><feMergeNode in="b2s"/><feMergeNode in="b1"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        <use href="#ns" fill="none" stroke="#3d141b" stroke-width="5.5" stroke-linejoin="round"/>
+        <use href="#ns" fill="none" stroke="#7a2a36" stroke-width="2" stroke-linejoin="round" opacity=".7"/>
+        <g class="lit" filter="url(#nglow)" fill="none" stroke-linejoin="round">
+          <use href="#ns" stroke="#ff2d4f" stroke-width="4"/>
+          <use href="#ns" stroke="#ff8a9c" stroke-width="2.6"/>
+          <use href="#ns" stroke="#fff4f6" stroke-width="1.1"/>
+        </g>
+      </svg>
+      <svg class="art" id="art" viewBox="34 96 532 308" role="img" aria-labelledby="art-t">
+        <title id="art-t">Interactive drawing of the bar's art piece, a steampunk laboratory machine made by a local artist and on display at Dr. PhilGoods. Tap it or use the Power on button to switch it on: the two side tanks cycle through colors with bubbles rising through them, smoke puffs from the copper pipe spouts, the dials turn and the buttons press in and out, and the lights on the center console light up. It has aged copper pipes: a wide one rising from the left tank and curving down into the top of the center cabinet, a thinner one arching across the top behind the machine, and one down each side that bends outward at the bottom into an open spout, two glowing light chambers on either side, and a weathered, riveted bronze cabinet in the middle: an upper box with three valve handles, a sloped control desk with chrome knobs, a dial and two chrome grab bars, and a lower box with three more valve handles.</title>
+        <defs>
+          <linearGradient id="redwall" x1="0" x2="1"><stop offset="0" stop-color="#7a0f1a"/><stop offset="1" stop-color="#3a060b"/></linearGradient>
+          <linearGradient id="brass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1cf"/><stop offset=".55" stop-color="#e8c47e"/><stop offset="1" stop-color="#a8813f"/></linearGradient>
+          <linearGradient id="cuV" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3a1d0c"/><stop offset=".25" stop-color="#94573a"/><stop offset=".4" stop-color="#c98f66"/><stop offset=".65" stop-color="#7a4426"/><stop offset="1" stop-color="#341a0b"/></linearGradient>
+          <linearGradient id="cuH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a1d0c"/><stop offset=".25" stop-color="#94573a"/><stop offset=".4" stop-color="#c98f66"/><stop offset=".65" stop-color="#7a4426"/><stop offset="1" stop-color="#341a0b"/></linearGradient>
+          <linearGradient id="bronze" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b09a6e"/><stop offset=".18" stop-color="#8e7a54"/><stop offset=".42" stop-color="#a38d63"/><stop offset=".7" stop-color="#74613f"/><stop offset="1" stop-color="#5c4b30"/></linearGradient>
+          <linearGradient id="bronzeIn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f5f44"/><stop offset="1" stop-color="#8a7856"/></linearGradient>
+          <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26332f"/><stop offset=".3" stop-color="#5a766d"/><stop offset=".7" stop-color="#47605a"/><stop offset="1" stop-color="#30413c"/></linearGradient>
+          <linearGradient id="knobBody" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#262b2a"/><stop offset=".2" stop-color="#6d7674"/><stop offset=".38" stop-color="#d6dcda"/><stop offset=".55" stop-color="#5b6462"/><stop offset=".8" stop-color="#8c9593"/><stop offset="1" stop-color="#1f2423"/></linearGradient>
+          <radialGradient id="bronzeDisc" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#c9b48a"/><stop offset="1" stop-color="#6d5c40"/></radialGradient>
+          <radialGradient id="chrome" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#ffffff"/><stop offset=".22" stop-color="#e6eaeb"/><stop offset=".5" stop-color="#8e9698"/><stop offset=".74" stop-color="#cfd4d5"/><stop offset="1" stop-color="#454c4f"/></radialGradient>
+          <linearGradient id="chromeV" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4f5659"/><stop offset=".16" stop-color="#e9edef"/><stop offset=".3" stop-color="#8a9295"/><stop offset=".48" stop-color="#fbfdfd"/><stop offset=".7" stop-color="#6b7376"/><stop offset=".86" stop-color="#c8cdcf"/><stop offset="1" stop-color="#454c4f"/></linearGradient>
+          <radialGradient id="rivet" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#e9dcc0"/><stop offset="1" stop-color="#7a6a4c"/></radialGradient>
+          <filter id="patina" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".07" numOctaves="3" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .22  0 0 0 0 .19  0 0 0 0 .13  0 0 0 1.4 -.55" result="sp"/><feComposite in="sp" in2="SourceGraphic" operator="in" result="s2"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="s2"/></feMerge></filter>
+          <filter id="chalk" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="2" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="1.6" result="d"/><feColorMatrix in="t" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -1.3 1.25" result="g"/><feComposite in="d" in2="g" operator="in"/></filter>
+          <filter id="dust" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".012 .03" numOctaves="3" seed="9" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .85  0 0 0 0 .88  0 0 0 0 .86  0 0 0 .55 -.22"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+          <radialGradient id="redlight" cx="0" cy=".25" r=".55"><stop offset="0" stop-color="#ff2a3d" stop-opacity=".55"/><stop offset="1" stop-color="#ff2a3d" stop-opacity="0"/></radialGradient>
+          <filter id="mshadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#000" flood-opacity=".65"/></filter>
+          <radialGradient id="bubG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".04"/><stop offset=".62" stop-color="#fff" stop-opacity=".1"/><stop offset=".86" stop-color="#fff" stop-opacity=".45"/><stop offset=".95" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity=".3"/></radialGradient>
+          <filter id="aged" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency=".008 1.4" numOctaves="1" seed="3" result="brush"/>
+            <feColorMatrix in="brush" type="saturate" values="0" result="bg"/>
+            <feSpecularLighting in="bg" surfaceScale=".5" specularConstant=".6" specularExponent="22" lighting-color="#fff0d2" result="spec"><feDistantLight azimuth="225" elevation="48"/></feSpecularLighting>
+            <feComposite in="spec" in2="SourceAlpha" operator="in" result="specIn"/>
+            <feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="5" seed="8" result="g"/>
+            <feColorMatrix in="g" type="matrix" values="0 0 0 0 .14  0 0 0 0 .11  0 0 0 0 .07  0 0 0 1.5 -.62" result="grime"/>
+            <feComposite in="grime" in2="SourceAlpha" operator="in" result="grimeIn"/>
+            <feTurbulence type="fractalNoise" baseFrequency=".055" numOctaves="3" seed="21" result="v"/>
+            <feColorMatrix in="v" type="matrix" values="0 0 0 0 .3  0 0 0 0 .47  0 0 0 0 .4  0 0 0 2.4 -1.6" result="verd"/>
+            <feComposite in="verd" in2="SourceAlpha" operator="in" result="verdIn"/>
+            <feTurbulence type="turbulence" baseFrequency=".6 .02" numOctaves="1" seed="5" result="sc"/>
+            <feColorMatrix in="sc" type="matrix" values="0 0 0 0 1  0 0 0 0 .95  0 0 0 0 .85  0 0 0 3 -2.9" result="scr"/>
+            <feComposite in="scr" in2="SourceAlpha" operator="in" result="scrIn"/>
+            <feMerge result="base"><feMergeNode in="SourceGraphic"/><feMergeNode in="grimeIn"/><feMergeNode in="verdIn"/><feMergeNode in="scrIn"/></feMerge>
+            <feComposite in="base" in2="specIn" operator="arithmetic" k1="0" k2="1" k3=".16" k4="0"/>
+          </filter>
+          <filter id="smokeF" x="-60%" y="-60%" width="220%" height="220%"><feTurbulence type="fractalNoise" baseFrequency=".022 .04" numOctaves="3" seed="4" result="t"><animate attributeName="baseFrequency" dur="9s" values=".022 .04;.03 .05;.022 .04" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="t" scale="22" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="2.2"/></filter>
+          <radialGradient id="puffG"><stop offset="0" stop-color="#eef0f2" stop-opacity=".55"/><stop offset=".45" stop-color="#e2e5e8" stop-opacity=".32"/><stop offset="1" stop-color="#d8dce0" stop-opacity="0"/></radialGradient>
+          <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+          <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        
+        
+        
+        
+        
+        
+        
+        <g filter="url(#mshadow)" class="machine">
+        <g class="bigpipe">
+          <path d="M148 180V148Q148 120 176 120H314Q342 120 342 148V168" fill="none" stroke="#000" stroke-width="30" opacity=".3" transform="translate(3 6)"/>
+          <path d="M148 180V148Q148 120 176 120H314Q342 120 342 148V168" fill="none" stroke="#3a1d0c" stroke-width="28"/>
+          <path d="M148 180V148Q148 120 176 120H314Q342 120 342 148V168" fill="none" stroke="#6b3a1f" stroke-width="24"/>
+          <path d="M148 180V148Q148 120 176 120H314Q342 120 342 148V168" fill="none" stroke="#8e5130" stroke-width="17"/>
+          <path d="M148 180V148Q148 120 176 120H314Q342 120 342 148V168" fill="none" stroke="#a9673f" stroke-width="9"/>
+          <path d="M148 180V148Q148 120 176 120H314Q342 120 342 148V168" fill="none" stroke="#d29b72" stroke-width="3" opacity=".7" transform="translate(-4 -5)"/><ellipse cx="240" cy="118" rx="5" ry="2.4" fill="#2f5546" opacity=".35"/><ellipse cx="148" cy="170" rx="4" ry="2" fill="#2f5546" opacity=".3"/><rect x="184" y="103" width="12" height="34" rx="2" fill="url(#cuH)" stroke="#2e1608" stroke-width=".8"/><rect x="294" y="103" width="12" height="34" rx="2" fill="url(#cuH)" stroke="#2e1608" stroke-width=".8"/><rect x="131" y="152" width="34" height="12" rx="2" fill="url(#cuV)" stroke="#2e1608" stroke-width=".8"/><rect x="325" y="152" width="34" height="12" rx="2" fill="url(#cuV)" stroke="#2e1608" stroke-width=".8"/>
+        </g>
+        <g class="pipeg">
+          <path d="M140 176V158Q140 140 158 140H442Q460 140 460 158V176" fill="none" stroke="#000" stroke-width="20" opacity=".28" transform="translate(3 5)"/>
+          <path d="M140 176V158Q140 140 158 140H442Q460 140 460 158V176" fill="none" stroke="#3a1d0c" stroke-width="18"/>
+          <path d="M140 176V158Q140 140 158 140H442Q460 140 460 158V176" fill="none" stroke="#6b3a1f" stroke-width="15"/>
+          <path d="M140 176V158Q140 140 158 140H442Q460 140 460 158V176" fill="none" stroke="#8e5130" stroke-width="10.5"/>
+          <path d="M140 176V158Q140 140 158 140H442Q460 140 460 158V176" fill="none" stroke="#a9673f" stroke-width="5.5"/>
+          <path d="M140 176V158Q140 140 158 140H442Q460 140 460 158V176" fill="none" stroke="#d29b72" stroke-width="2" opacity=".75" transform="translate(-3 -3)"/><path d="M104 190H84Q70 190 70 204V253Q70 263 64 271L56 283Q52 289 52 297V303" fill="none" stroke="#000" stroke-width="20" opacity=".28" transform="translate(3 5)"/>
+          <path d="M104 190H84Q70 190 70 204V253Q70 263 64 271L56 283Q52 289 52 297V303" fill="none" stroke="#3a1d0c" stroke-width="18"/>
+          <path d="M104 190H84Q70 190 70 204V253Q70 263 64 271L56 283Q52 289 52 297V303" fill="none" stroke="#6b3a1f" stroke-width="15"/>
+          <path d="M104 190H84Q70 190 70 204V253Q70 263 64 271L56 283Q52 289 52 297V303" fill="none" stroke="#8e5130" stroke-width="10.5"/>
+          <path d="M104 190H84Q70 190 70 204V253Q70 263 64 271L56 283Q52 289 52 297V303" fill="none" stroke="#a9673f" stroke-width="5.5"/>
+          <path d="M104 190H84Q70 190 70 204V253Q70 263 64 271L56 283Q52 289 52 297V303" fill="none" stroke="#d29b72" stroke-width="2" opacity=".75" transform="translate(-3 -3)"/><path d="M496 190H516Q530 190 530 204V302Q530 312 536 320L544 332Q548 338 548 346V352" fill="none" stroke="#000" stroke-width="20" opacity=".28" transform="translate(3 5)"/>
+          <path d="M496 190H516Q530 190 530 204V302Q530 312 536 320L544 332Q548 338 548 346V352" fill="none" stroke="#3a1d0c" stroke-width="18"/>
+          <path d="M496 190H516Q530 190 530 204V302Q530 312 536 320L544 332Q548 338 548 346V352" fill="none" stroke="#6b3a1f" stroke-width="15"/>
+          <path d="M496 190H516Q530 190 530 204V302Q530 312 536 320L544 332Q548 338 548 346V352" fill="none" stroke="#8e5130" stroke-width="10.5"/>
+          <path d="M496 190H516Q530 190 530 204V302Q530 312 536 320L544 332Q548 338 548 346V352" fill="none" stroke="#a9673f" stroke-width="5.5"/>
+          <path d="M496 190H516Q530 190 530 204V302Q530 312 536 320L544 332Q548 338 548 346V352" fill="none" stroke="#d29b72" stroke-width="2" opacity=".75" transform="translate(-3 -3)"/><ellipse cx="70" cy="232" rx="3" ry="2" fill="#2f5546" opacity=".35"/><ellipse cx="530" cy="270" rx="3" ry="2" fill="#2f5546" opacity=".35"/><ellipse cx="250" cy="141" rx="4" ry="2" fill="#2f5546" opacity=".35"/><ellipse cx="360" cy="139" rx="3" ry="2" fill="#2f5546" opacity=".35"/>
+          <rect x="165" y="128" width="10" height="24" rx="2" fill="url(#cuH)" stroke="#2e1608" stroke-width=".8"/><rect x="425" y="128" width="10" height="24" rx="2" fill="url(#cuH)" stroke="#2e1608" stroke-width=".8"/>
+          <rect x="87" y="178" width="10" height="24" rx="2" fill="url(#cuH)" stroke="#2e1608" stroke-width=".8"/><rect x="503" y="178" width="10" height="24" rx="2" fill="url(#cuH)" stroke="#2e1608" stroke-width=".8"/>
+          <rect x="58" y="209" width="24" height="10" rx="2" fill="url(#cuV)" stroke="#2e1608" stroke-width=".8"/><rect x="518" y="209" width="24" height="10" rx="2" fill="url(#cuV)" stroke="#2e1608" stroke-width=".8"/><rect x="58" y="242" width="24" height="10" rx="2" fill="url(#cuV)" stroke="#2e1608" stroke-width=".8"/><rect x="518" y="291" width="24" height="10" rx="2" fill="url(#cuV)" stroke="#2e1608" stroke-width=".8"/>
+          <rect x="39" y="295" width="26" height="12" rx="2" fill="url(#cuV)" stroke="#2e1608" stroke-width=".8"/>
+          <rect x="535" y="344" width="26" height="12" rx="2" fill="url(#cuV)" stroke="#2e1608" stroke-width=".8"/>
+          <ellipse cx="52" cy="307" rx="12" ry="3.6" fill="#1c0d05" stroke="#a9673f" stroke-width="1.6"/>
+          <ellipse cx="548" cy="356" rx="12" ry="3.6" fill="#1c0d05" stroke="#a9673f" stroke-width="1.6"/>
+        </g>
+        <g class="smoke" filter="url(#smokeF)"><circle class="pf pfL" cx="50.7" cy="310" r="8.1" fill="url(#puffG)" style="animation-duration:6.97s;animation-delay:-0.29s"/><circle class="pf pfL" cx="49.7" cy="310" r="9.6" fill="url(#puffG)" style="animation-duration:6.75s;animation-delay:-0.54s"/><circle class="pf pfL" cx="50.5" cy="310" r="5.2" fill="url(#puffG)" style="animation-duration:6.05s;animation-delay:-0.91s"/><circle class="pf pfL" cx="54.7" cy="310" r="8.0" fill="url(#puffG)" style="animation-duration:5.9s;animation-delay:-1.29s"/><circle class="pf pfL" cx="53.9" cy="310" r="7.4" fill="url(#puffG)" style="animation-duration:7.4s;animation-delay:-1.4s"/><circle class="pf pfL" cx="52.4" cy="310" r="10.3" fill="url(#puffG)" style="animation-duration:5.53s;animation-delay:-1.93s"/><circle class="pf pfL" cx="54.3" cy="310" r="10.7" fill="url(#puffG)" style="animation-duration:5.66s;animation-delay:-2.23s"/><circle class="pf pfL" cx="54.6" cy="310" r="8.8" fill="url(#puffG)" style="animation-duration:5.88s;animation-delay:-2.44s"/><circle class="pf pfL" cx="53.9" cy="310" r="7.8" fill="url(#puffG)" style="animation-duration:7.39s;animation-delay:-2.8s"/><circle class="pf pfL" cx="51.2" cy="310" r="9.9" fill="url(#puffG)" style="animation-duration:7.22s;animation-delay:-3.11s"/><circle class="pf pfL" cx="54.8" cy="310" r="5.3" fill="url(#puffG)" style="animation-duration:6.85s;animation-delay:-3.55s"/><circle class="pf pfL" cx="50.4" cy="310" r="7.2" fill="url(#puffG)" style="animation-duration:6.9s;animation-delay:-4.05s"/><circle class="pf pfL" cx="51.2" cy="310" r="8.3" fill="url(#puffG)" style="animation-duration:7.31s;animation-delay:-4.29s"/><circle class="pf pfL" cx="52.6" cy="310" r="6.6" fill="url(#puffG)" style="animation-duration:6.93s;animation-delay:-4.54s"/><circle class="pf pfL" cx="53.0" cy="310" r="8.3" fill="url(#puffG)" style="animation-duration:6.42s;animation-delay:-4.86s"/><circle class="pf pfL" cx="54.5" cy="310" r="10.5" fill="url(#puffG)" style="animation-duration:5.9s;animation-delay:-5.27s"/><circle class="pf pfL" cx="53.5" cy="310" r="8.5" fill="url(#puffG)" style="animation-duration:5.8s;animation-delay:-5.51s"/><circle class="pf pfL" cx="52.8" cy="310" r="7.1" fill="url(#puffG)" style="animation-duration:6.23s;animation-delay:-5.94s"/><circle class="pf pfR" cx="550.9" cy="359" r="9.4" fill="url(#puffG)" style="animation-duration:5.88s;animation-delay:-0.02s"/><circle class="pf pfR" cx="549.1" cy="359" r="10.5" fill="url(#puffG)" style="animation-duration:5.25s;animation-delay:-0.51s"/><circle class="pf pfR" cx="548.5" cy="359" r="7.4" fill="url(#puffG)" style="animation-duration:6.81s;animation-delay:-0.98s"/><circle class="pf pfR" cx="545.9" cy="359" r="7.3" fill="url(#puffG)" style="animation-duration:5.63s;animation-delay:-1.11s"/><circle class="pf pfR" cx="548.2" cy="359" r="5.7" fill="url(#puffG)" style="animation-duration:5.67s;animation-delay:-1.63s"/><circle class="pf pfR" cx="545.3" cy="359" r="9.8" fill="url(#puffG)" style="animation-duration:7.22s;animation-delay:-1.97s"/><circle class="pf pfR" cx="550.0" cy="359" r="10.6" fill="url(#puffG)" style="animation-duration:5.4s;animation-delay:-2.3s"/><circle class="pf pfR" cx="545.5" cy="359" r="8.9" fill="url(#puffG)" style="animation-duration:6.09s;animation-delay:-2.43s"/><circle class="pf pfR" cx="546.6" cy="359" r="8.8" fill="url(#puffG)" style="animation-duration:5.73s;animation-delay:-2.92s"/><circle class="pf pfR" cx="547.9" cy="359" r="6.0" fill="url(#puffG)" style="animation-duration:5.85s;animation-delay:-3.32s"/><circle class="pf pfR" cx="548.1" cy="359" r="7.4" fill="url(#puffG)" style="animation-duration:6.27s;animation-delay:-3.61s"/><circle class="pf pfR" cx="546.4" cy="359" r="7.7" fill="url(#puffG)" style="animation-duration:7.33s;animation-delay:-4.01s"/><circle class="pf pfR" cx="545.2" cy="359" r="6.9" fill="url(#puffG)" style="animation-duration:5.62s;animation-delay:-4.24s"/><circle class="pf pfR" cx="550.4" cy="359" r="9.5" fill="url(#puffG)" style="animation-duration:6.45s;animation-delay:-4.6s"/><circle class="pf pfR" cx="548.3" cy="359" r="7.0" fill="url(#puffG)" style="animation-duration:6.47s;animation-delay:-5.1s"/><circle class="pf pfR" cx="549.5" cy="359" r="8.7" fill="url(#puffG)" style="animation-duration:6.01s;animation-delay:-5.47s"/><circle class="pf pfR" cx="548.1" cy="359" r="6.8" fill="url(#puffG)" style="animation-duration:5.98s;animation-delay:-5.69s"/><circle class="pf pfR" cx="549.2" cy="359" r="8.1" fill="url(#puffG)" style="animation-duration:5.62s;animation-delay:-6.03s"/></g>
+        
+        
+        
+        <g>
+      <rect x="88" y="172" width="116" height="226" rx="3" fill="url(#bronze)" stroke="#3a2a1e" stroke-width="4" filter="url(#aged)"/><path d="M90 396V174H202" fill="none" stroke="#f3dfb2" stroke-opacity=".35" stroke-width="1.5"/><path d="M202 174V396H90" fill="none" stroke="#000" stroke-opacity=".45" stroke-width="1.5"/><rect x="98" y="184" width="96" height="202" fill="none" stroke="#000" stroke-opacity=".55" stroke-width="2"/>
+      <rect x="92" y="176" width="108" height="218" fill="none" stroke="#a5835a" stroke-width="2" opacity=".6"/>
+      <rect class="cham" id="cham-left" x="100" y="186" width="92" height="198" fill="#3d2552"/>
+      <ellipse class="gl" cx="146" cy="198" rx="38" ry="12" fill="#fff" opacity=".6" filter="url(#soft)"/>
+      <ellipse class="gl" cx="146" cy="370" rx="38" ry="14" fill="#fff" opacity=".7" filter="url(#soft)"/>
+      <clipPath id="clip100"><rect x="100" y="186" width="92" height="198"/></clipPath><g class="bub2" clip-path="url(#clip100)"><g class="bb" style="animation-duration:2.71s;animation-delay:0.0s"><circle cx="124.0" cy="387.3" r="1.3" fill="url(#bubG)"/><ellipse cx="123.5" cy="386.8" rx="0.42" ry="0.29" fill="#fff" opacity=".9"/></g><g class="bb" style="animation-duration:2.71s;animation-delay:-0.45s"><circle cx="124.6" cy="387.8" r="1.8" fill="url(#bubG)"/><ellipse cx="123.9" cy="387.1" rx="0.58" ry="0.40" fill="#fff" opacity=".9"/></g><g class="bb" style="animation-duration:2.71s;animation-delay:-0.9s"><circle cx="124.0" cy="387.6" r="1.6" fill="url(#bubG)"/><ellipse cx="123.4" cy="387.0" rx="0.51" ry="0.35" fill="#fff" opacity=".9"/></g><g class="bb" style="animation-duration:2.71s;animation-delay:-1.35s"><circle cx="123.5" cy="387.1" r="1.1" fill="url(#bubG)"/><ellipse cx="123.1" cy="386.7" rx="0.35" ry="0.24" fill="#fff" opacity=".9"/></g><g class="bb" style="animation-duration:2.71s;animation-delay:-1.81s"><circle cx="123.7" cy="387.6" r="1.6" fill="url(#bubG)"/><ellipse cx="123.1" cy="387.0" rx="0.51" ry="0.35" fill="#fff" opacity=".9"/></g><g class="bb" style="animation-duration:2.71s;animation-delay:-2.26s"><circle cx="123.1" cy="387.8" r="1.8" fill="url(#bubG)"/><ellipse cx="122.5" cy="387.1" rx="0.58" ry="0.40" fill="#fff" opacity=".9"/></g><g class="bb" style="animation-duration:2.39s;animation-delay:0.0s"><circle cx="147.5" cy="387.1" r="1.1" fill="url(#bubG)"/><ellipse cx="147.0" cy="386.7" rx="0.35" ry="0.24" fill="#fff" opacity=".9"/></g><g class="bb" style="animation-duration:2.39s;animation-delay:-0.4s"><circle cx="149.0" cy="387.8" r="1.8" fill="url(#bubG)"/><ellipse cx="148.3" cy="387.1" rx="0.58" ry="0.40" fill="#fff" opacity=".9"/></g><g class="bb" style="animation-duration:2.39s;animation-delay:-0.8s"><circle cx="148.8" cy="387.7" r="1.7" fill="url(#bubG)"/><ellipse cx="148.1" cy="387.0" rx="0.54" ry="0.37" fill="#fff" opacity=".9"/></g><g class="bb" style="animation-duration:2.39s;animation-delay:-1.2s"><circle cx="147.1" cy="387.4" r="1.4" fill="url(#bubG)"/><ellipse cx="146.5" cy="386.8" rx="0.45" ry="0.31" fill="#fff" opacity=".9"/></g><g class="bb" style="animation-duration:2.39s;animation-delay:-1.59s"><circle cx="148.0" cy="387.2" r="1.2" fill="url(#bubG)"/><ellipse cx="147.5" cy="386.7" rx="0.38" ry="0.26" fill="#fff" opacity=".9"/></g><g class="bb" style="animation-duration:2.39s;animation-delay:-1.99s"><circle cx="148.9" cy="387.4" r="1.4" fill="url(#bubG)"/><ellipse cx="148.4" cy="386.8" rx="0.45" ry="0.31" fill="#fff" opacity=".9"/></g><g class="bb" style="animation-duration:2.32s;animation-delay:0.0s"><circle cx="172.6" cy="387.2" r="1.2" fill="url(#bubG)"/><ellipse cx="172.2" cy="386.7" rx="0.38" ry="0.26" fill="#fff" opacity=".9"/></g><g class="bb" style="animation-duration:2.32s;animation-delay:-0.39s"><circle cx="172.9" cy="387.5" r="1.5" fill="url(#bubG)"/><ellipse cx="172.3" cy="386.9" rx="0.48" ry="0.33" fill="#fff" opacity=".9"/></g><g class="bb" style="animation-duration:2.32s;animation-delay:-0.77s"><circle cx="172.1" cy="387.4" r="1.4" fill="url(#bubG)"/><ellipse cx="171.6" cy="386.8" rx="0.45" ry="0.31" fill="#fff" opacity=".9"/></g><g class="bb" style="animation-duration:2.32s;animation-delay:-1.16s"><circle cx="172.0" cy="387.3" r="1.3" fill="url(#bubG)"/><ellipse cx="171.5" cy="386.8" rx="0.42" ry="0.29" fill="#fff" opacity=".9"/></g><g class="bb" style="animation-duration:2.32s;animation-delay:-1.55s"><circle cx="171.1" cy="387.9" r="1.9" fill="url(#bubG)"/><ellipse cx="170.4" cy="387.1" rx="0.61" ry="0.42" fill="#fff" opacity=".9"/></g><g class="bb" style="animation-duration:2.32s;animation-delay:-1.93s"><circle cx="171.5" cy="387.8" r="1.8" fill="url(#bubG)"/><ellipse cx="170.8" cy="387.1" rx="0.58" ry="0.40" fill="#fff" opacity=".9"/></g><g class="bb" style="animation-duration:3.9s;animation-delay:-2.94s"><circle cx="179.8" cy="391.6" r="5.6" fill="url(#bubG)"/><ellipse cx="177.6" cy="389.4" rx="1.79" ry="1.23" fill="#fff" opacity=".9"/></g><g class="bb" style="animation-duration:5.23s;animation-delay:-0.64s"><circle cx="151.8" cy="391.1" r="5.1" fill="url(#bubG)"/><ellipse cx="149.9" cy="389.1" rx="1.63" ry="1.12" fill="#fff" opacity=".9"/></g><g class="bb" style="animation-duration:4.54s;animation-delay:-4.19s"><circle cx="169.5" cy="389.3" r="3.3" fill="url(#bubG)"/><ellipse cx="168.3" cy="388.0" rx="1.06" ry="0.73" fill="#fff" opacity=".9"/></g><g class="bb" style="animation-duration:5.53s;animation-delay:-2.5s"><circle cx="139.5" cy="389.8" r="3.8" fill="url(#bubG)"/><ellipse cx="138.0" cy="388.3" rx="1.22" ry="0.84" fill="#fff" opacity=".9"/></g><g class="bb" style="animation-duration:4.33s;animation-delay:-0.12s"><circle cx="181.6" cy="389.9" r="3.9" fill="url(#bubG)"/><ellipse cx="180.1" cy="388.3" rx="1.25" ry="0.86" fill="#fff" opacity=".9"/></g><g class="bb" style="animation-duration:3.62s;animation-delay:-1.8s"><circle cx="161.7" cy="392.0" r="6.0" fill="url(#bubG)"/><ellipse cx="159.4" cy="389.6" rx="1.92" ry="1.32" fill="#fff" opacity=".9"/></g><g class="bb" style="animation-duration:4.58s;animation-delay:-1.02s"><circle cx="149.6" cy="391.1" r="5.1" fill="url(#bubG)"/><ellipse cx="147.7" cy="389.1" rx="1.63" ry="1.12" fill="#fff" opacity=".9"/></g><g class="bb" style="animation-duration:4.86s;animation-delay:-0.88s"><circle cx="150.1" cy="390.7" r="4.7" fill="url(#bubG)"/><ellipse cx="148.3" cy="388.8" rx="1.50" ry="1.03" fill="#fff" opacity=".9"/></g></g>
+    </g><g>
+      <rect x="396" y="172" width="116" height="226" rx="3" fill="url(#bronze)" stroke="#3a2a1e" stroke-width="4" filter="url(#aged)"/><path d="M398 396V174H510" fill="none" stroke="#f3dfb2" stroke-opacity=".35" stroke-width="1.5"/><path d="M510 174V396H398" fill="none" stroke="#000" stroke-opacity=".45" stroke-width="1.5"/><rect x="406" y="184" width="96" height="202" fill="none" stroke="#000" stroke-opacity=".55" stroke-width="2"/>
+      <rect x="400" y="176" width="108" height="218" fill="none" stroke="#a5835a" stroke-width="2" opacity=".6"/>
+      <rect class="cham" id="cham-right" x="408" y="186" width="92" height="198" fill="#3d2552"/>
+      <ellipse class="gl" cx="454" cy="198" rx="38" ry="12" fill="#fff" opacity=".6" filter="url(#soft)"/>
+      <ellipse class="gl" cx="454" cy="370" rx="38" ry="14" fill="#fff" opacity=".7" filter="url(#soft)"/>
+      <clipPath id="clip408"><rect x="408" y="186" width="92" height="198"/></clipPath><g class="bub2" clip-path="url(#clip408)"><g class="bb" style="animation-duration:2.87s;animation-delay:0.0s"><circle cx="431.7" cy="387.8" r="1.8" fill="url(#bubG)"/><ellipse cx="431.0" cy="387.1" rx="0.58" ry="0.40" fill="#fff" opacity=".9"/></g><g class="bb" style="animation-duration:2.87s;animation-delay:-0.48s"><circle cx="432.9" cy="387.3" r="1.3" fill="url(#bubG)"/><ellipse cx="432.4" cy="386.8" rx="0.42" ry="0.29" fill="#fff" opacity=".9"/></g><g class="bb" style="animation-duration:2.87s;animation-delay:-0.96s"><circle cx="431.3" cy="387.9" r="1.9" fill="url(#bubG)"/><ellipse cx="430.6" cy="387.1" rx="0.61" ry="0.42" fill="#fff" opacity=".9"/></g><g class="bb" style="animation-duration:2.87s;animation-delay:-1.43s"><circle cx="431.3" cy="387.5" r="1.5" fill="url(#bubG)"/><ellipse cx="430.8" cy="386.9" rx="0.48" ry="0.33" fill="#fff" opacity=".9"/></g><g class="bb" style="animation-duration:2.87s;animation-delay:-1.91s"><circle cx="431.3" cy="387.1" r="1.1" fill="url(#bubG)"/><ellipse cx="430.9" cy="386.7" rx="0.35" ry="0.24" fill="#fff" opacity=".9"/></g><g class="bb" style="animation-duration:2.87s;animation-delay:-2.39s"><circle cx="432.0" cy="387.7" r="1.7" fill="url(#bubG)"/><ellipse cx="431.4" cy="387.0" rx="0.54" ry="0.37" fill="#fff" opacity=".9"/></g><g class="bb" style="animation-duration:2.39s;animation-delay:0.0s"><circle cx="480.8" cy="387.2" r="1.2" fill="url(#bubG)"/><ellipse cx="480.4" cy="386.7" rx="0.38" ry="0.26" fill="#fff" opacity=".9"/></g><g class="bb" style="animation-duration:2.39s;animation-delay:-0.4s"><circle cx="480.5" cy="387.1" r="1.1" fill="url(#bubG)"/><ellipse cx="480.1" cy="386.7" rx="0.35" ry="0.24" fill="#fff" opacity=".9"/></g><g class="bb" style="animation-duration:2.39s;animation-delay:-0.8s"><circle cx="479.7" cy="387.6" r="1.6" fill="url(#bubG)"/><ellipse cx="479.1" cy="387.0" rx="0.51" ry="0.35" fill="#fff" opacity=".9"/></g><g class="bb" style="animation-duration:2.39s;animation-delay:-1.2s"><circle cx="480.3" cy="387.9" r="1.9" fill="url(#bubG)"/><ellipse cx="479.6" cy="387.1" rx="0.61" ry="0.42" fill="#fff" opacity=".9"/></g><g class="bb" style="animation-duration:2.39s;animation-delay:-1.59s"><circle cx="479.5" cy="387.6" r="1.6" fill="url(#bubG)"/><ellipse cx="478.9" cy="387.0" rx="0.51" ry="0.35" fill="#fff" opacity=".9"/></g><g class="bb" style="animation-duration:2.39s;animation-delay:-1.99s"><circle cx="479.9" cy="387.5" r="1.5" fill="url(#bubG)"/><ellipse cx="479.3" cy="386.9" rx="0.48" ry="0.33" fill="#fff" opacity=".9"/></g><g class="bb" style="animation-duration:2.79s;animation-delay:0.0s"><circle cx="449.1" cy="387.4" r="1.4" fill="url(#bubG)"/><ellipse cx="448.6" cy="386.8" rx="0.45" ry="0.31" fill="#fff" opacity=".9"/></g><g class="bb" style="animation-duration:2.79s;animation-delay:-0.47s"><circle cx="450.7" cy="387.7" r="1.7" fill="url(#bubG)"/><ellipse cx="450.1" cy="387.0" rx="0.54" ry="0.37" fill="#fff" opacity=".9"/></g><g class="bb" style="animation-duration:2.79s;animation-delay:-0.93s"><circle cx="449.1" cy="387.3" r="1.3" fill="url(#bubG)"/><ellipse cx="448.6" cy="386.8" rx="0.42" ry="0.29" fill="#fff" opacity=".9"/></g><g class="bb" style="animation-duration:2.79s;animation-delay:-1.4s"><circle cx="449.8" cy="387.9" r="1.9" fill="url(#bubG)"/><ellipse cx="449.1" cy="387.1" rx="0.61" ry="0.42" fill="#fff" opacity=".9"/></g><g class="bb" style="animation-duration:2.79s;animation-delay:-1.86s"><circle cx="450.3" cy="387.2" r="1.2" fill="url(#bubG)"/><ellipse cx="449.8" cy="386.7" rx="0.38" ry="0.26" fill="#fff" opacity=".9"/></g><g class="bb" style="animation-duration:2.79s;animation-delay:-2.32s"><circle cx="449.3" cy="387.8" r="1.8" fill="url(#bubG)"/><ellipse cx="448.6" cy="387.1" rx="0.58" ry="0.40" fill="#fff" opacity=".9"/></g><g class="bb" style="animation-duration:3.52s;animation-delay:-3.21s"><circle cx="428.1" cy="390.8" r="4.8" fill="url(#bubG)"/><ellipse cx="426.2" cy="388.9" rx="1.54" ry="1.06" fill="#fff" opacity=".9"/></g><g class="bb" style="animation-duration:4.55s;animation-delay:-1.66s"><circle cx="486.6" cy="391.7" r="5.7" fill="url(#bubG)"/><ellipse cx="484.4" cy="389.4" rx="1.82" ry="1.25" fill="#fff" opacity=".9"/></g><g class="bb" style="animation-duration:3.77s;animation-delay:-1.83s"><circle cx="444.6" cy="391.2" r="5.2" fill="url(#bubG)"/><ellipse cx="442.6" cy="389.1" rx="1.66" ry="1.14" fill="#fff" opacity=".9"/></g><g class="bb" style="animation-duration:5.57s;animation-delay:-3.28s"><circle cx="452.3" cy="389.1" r="3.1" fill="url(#bubG)"/><ellipse cx="451.2" cy="387.9" rx="0.99" ry="0.68" fill="#fff" opacity=".9"/></g><g class="bb" style="animation-duration:3.73s;animation-delay:-0.47s"><circle cx="469.9" cy="389.9" r="3.9" fill="url(#bubG)"/><ellipse cx="468.4" cy="388.3" rx="1.25" ry="0.86" fill="#fff" opacity=".9"/></g><g class="bb" style="animation-duration:5.12s;animation-delay:-1.28s"><circle cx="437.0" cy="389.7" r="3.7" fill="url(#bubG)"/><ellipse cx="435.6" cy="388.2" rx="1.18" ry="0.81" fill="#fff" opacity=".9"/></g><g class="bb" style="animation-duration:5.69s;animation-delay:-4.28s"><circle cx="448.3" cy="390.9" r="4.9" fill="url(#bubG)"/><ellipse cx="446.5" cy="388.9" rx="1.57" ry="1.08" fill="#fff" opacity=".9"/></g><g class="bb" style="animation-duration:5.35s;animation-delay:-2.12s"><circle cx="428.0" cy="389.1" r="3.1" fill="url(#bubG)"/><ellipse cx="426.8" cy="387.9" rx="0.99" ry="0.68" fill="#fff" opacity=".9"/></g></g>
+    </g>
+        
+        <!-- top box -->
+        <rect x="222" y="160" width="156" height="74" fill="url(#bronze)" stroke="#3a2e1e" stroke-width="3" filter="url(#aged)"/><path d="M223.5 232.5V161.5H376.5" fill="none" stroke="#f3dfb2" stroke-opacity=".4" stroke-width="1.4"/><path d="M376.5 161.5V232.5H223.5" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="1.4"/>
+        <rect x="234" y="174" width="132" height="48" fill="url(#bronzeIn)" stroke="#4a3b26" stroke-width="2" filter="url(#aged)"/>
+        <rect x="235" y="175" width="130" height="2" fill="#000" opacity=".25"/>
+        <circle cx="228" cy="166" r="2.6" fill="url(#rivet)" stroke="#3a2e1e" stroke-width=".6"/><circle cx="247" cy="166" r="2.6" fill="url(#rivet)" stroke="#3a2e1e" stroke-width=".6"/><circle cx="266" cy="166" r="2.6" fill="url(#rivet)" stroke="#3a2e1e" stroke-width=".6"/><circle cx="285" cy="166" r="2.6" fill="url(#rivet)" stroke="#3a2e1e" stroke-width=".6"/><circle cx="304" cy="166" r="2.6" fill="url(#rivet)" stroke="#3a2e1e" stroke-width=".6"/><circle cx="323" cy="166" r="2.6" fill="url(#rivet)" stroke="#3a2e1e" stroke-width=".6"/><circle cx="342" cy="166" r="2.6" fill="url(#rivet)" stroke="#3a2e1e" stroke-width=".6"/><circle cx="361" cy="166" r="2.6" fill="url(#rivet)" stroke="#3a2e1e" stroke-width=".6"/><circle cx="372" cy="166" r="2.6" fill="url(#rivet)" stroke="#3a2e1e" stroke-width=".6"/><circle cx="228" cy="198" r="2.6" fill="url(#rivet)" stroke="#3a2e1e" stroke-width=".6"/><circle cx="372" cy="198" r="2.6" fill="url(#rivet)" stroke="#3a2e1e" stroke-width=".6"/><circle cx="228" cy="228" r="2.6" fill="url(#rivet)" stroke="#3a2e1e" stroke-width=".6"/><circle cx="372" cy="228" r="2.6" fill="url(#rivet)" stroke="#3a2e1e" stroke-width=".6"/>
+        <g class="sw" id="sw0" style="--o:262px 198px">
+      <circle cx="263.5" cy="206" r="11" fill="#000" opacity=".35"/>
+      <circle cx="262" cy="204" r="11" fill="url(#bronzeDisc)" stroke="#3a2e1e" stroke-width="1"/>
+      <circle cx="255" cy="197" r="1.3" fill="#d8c8a4"/><circle cx="269" cy="197" r="1.3" fill="#d8c8a4"/><circle cx="255" cy="211" r="1.3" fill="#d8c8a4"/><circle cx="269" cy="211" r="1.3" fill="#d8c8a4"/>
+      <circle cx="262" cy="204" r="5" fill="#7d8486"/>
+      <g class="h" style="animation-delay:-0.55s"><rect x="259.5" y="191" width="5" height="13" rx="2" fill="url(#chromeV)"/>
+      <rect x="254" y="187" width="16" height="5" rx="2.5" fill="url(#chromeV)" stroke="#4b4f50" stroke-width=".8"/></g>
+      <path d="M259 207h6l-1 9h-4z" fill="url(#chromeV)"/>
+    </g><g class="sw" id="sw1" style="--o:300px 198px">
+      <circle cx="301.5" cy="206" r="11" fill="#000" opacity=".35"/>
+      <circle cx="300" cy="204" r="11" fill="url(#bronzeDisc)" stroke="#3a2e1e" stroke-width="1"/>
+      <circle cx="293" cy="197" r="1.3" fill="#d8c8a4"/><circle cx="307" cy="197" r="1.3" fill="#d8c8a4"/><circle cx="293" cy="211" r="1.3" fill="#d8c8a4"/><circle cx="307" cy="211" r="1.3" fill="#d8c8a4"/>
+      <circle cx="300" cy="204" r="5" fill="#7d8486"/>
+      <g class="h" style="animation-delay:-1.10s"><rect x="297.5" y="191" width="5" height="13" rx="2" fill="url(#chromeV)"/>
+      <rect x="292" y="187" width="16" height="5" rx="2.5" fill="url(#chromeV)" stroke="#4b4f50" stroke-width=".8"/></g>
+      <path d="M297 207h6l-1 9h-4z" fill="url(#chromeV)"/>
+    </g><g class="sw" id="sw2" style="--o:338px 198px">
+      <circle cx="339.5" cy="206" r="11" fill="#000" opacity=".35"/>
+      <circle cx="338" cy="204" r="11" fill="url(#bronzeDisc)" stroke="#3a2e1e" stroke-width="1"/>
+      <circle cx="331" cy="197" r="1.3" fill="#d8c8a4"/><circle cx="345" cy="197" r="1.3" fill="#d8c8a4"/><circle cx="331" cy="211" r="1.3" fill="#d8c8a4"/><circle cx="345" cy="211" r="1.3" fill="#d8c8a4"/>
+      <circle cx="338" cy="204" r="5" fill="#7d8486"/>
+      <g class="h" style="animation-delay:-1.65s"><rect x="335.5" y="191" width="5" height="13" rx="2" fill="url(#chromeV)"/>
+      <rect x="330" y="187" width="16" height="5" rx="2.5" fill="url(#chromeV)" stroke="#4b4f50" stroke-width=".8"/></g>
+      <path d="M335 207h6l-1 9h-4z" fill="url(#chromeV)"/>
+    </g>
+        <!-- sloped control desk (one piece with the cabinet) -->
+        <polygon points="222,234 378,234 392,302 208,302" fill="url(#panel)" filter="url(#aged)"/>
+        <polygon points="222,234 378,234 380,244 220,244" fill="#000" opacity=".45"/>
+        <polygon points="222,234 228,234 215,302 208,302" fill="#6d5c40"/><polygon points="378,234 372,234 385,302 392,302" fill="#5f4f36"/>
+        <g stroke="url(#chromeV)" stroke-width="4.5" stroke-linecap="round" fill="none"><path d="M238 246L226 290"/><path d="M362 246L374 290"/></g>
+        <g fill="url(#chrome)" stroke="#4b4f50" stroke-width=".8"><ellipse cx="238" cy="246" rx="5" ry="3"/><ellipse cx="226" cy="290" rx="5.5" ry="3.2"/><ellipse cx="362" cy="246" rx="5" ry="3"/><ellipse cx="374" cy="290" rx="5.5" ry="3.2"/></g>
+        <g class="kb" style="animation-delay:-0.37s;animation-duration:1.45s"><ellipse cx="252" cy="258.5" rx="5.5" ry="3.3" fill="#000" opacity=".45"/>
+      <rect x="246" y="254" width="8" height="2" fill="url(#knobBody)"/>
+      <ellipse cx="250" cy="256" rx="4" ry="1.8" fill="url(#knobBody)"/>
+      <ellipse cx="250" cy="254" rx="4" ry="1.8" fill="url(#chrome)" stroke="#3d4443" stroke-width=".6"/></g><g class="kb" style="animation-delay:-0.74s;animation-duration:1.80s"><ellipse cx="320" cy="252.5" rx="5.5" ry="3.3" fill="#000" opacity=".45"/>
+      <rect x="314" y="248" width="8" height="2" fill="url(#knobBody)"/>
+      <ellipse cx="318" cy="250" rx="4" ry="1.8" fill="url(#knobBody)"/>
+      <ellipse cx="318" cy="248" rx="4" ry="1.8" fill="url(#chrome)" stroke="#3d4443" stroke-width=".6"/></g><g class="kb" style="animation-delay:-1.11s;animation-duration:2.15s"><ellipse cx="294" cy="290.5" rx="4.1" ry="2.67" fill="#000" opacity=".45"/>
+      <rect x="289.4" y="286.8" width="5.2" height="1.2" fill="url(#knobBody)"/>
+      <ellipse cx="292" cy="288" rx="2.6" ry="1.1700000000000002" fill="url(#knobBody)"/>
+      <ellipse cx="292" cy="286.8" rx="2.6" ry="1.1700000000000002" fill="url(#chrome)" stroke="#3d4443" stroke-width=".6"/></g><g class="kb" style="animation-delay:-1.48s;animation-duration:1.10s"><ellipse cx="334" cy="292.5" rx="4.1" ry="2.67" fill="#000" opacity=".45"/>
+      <rect x="329.4" y="288.8" width="5.2" height="1.2" fill="url(#knobBody)"/>
+      <ellipse cx="332" cy="290" rx="2.6" ry="1.1700000000000002" fill="url(#knobBody)"/>
+      <ellipse cx="332" cy="288.8" rx="2.6" ry="1.1700000000000002" fill="url(#chrome)" stroke="#3d4443" stroke-width=".6"/></g><g class="kb" style="animation-delay:-1.85s;animation-duration:1.45s"><ellipse cx="272" cy="294.5" rx="4.1" ry="2.67" fill="#000" opacity=".45"/>
+      <rect x="267.4" y="290.8" width="5.2" height="1.2" fill="url(#knobBody)"/>
+      <ellipse cx="270" cy="292" rx="2.6" ry="1.1700000000000002" fill="url(#knobBody)"/>
+      <ellipse cx="270" cy="290.8" rx="2.6" ry="1.1700000000000002" fill="url(#chrome)" stroke="#3d4443" stroke-width=".6"/></g><g class="kb" style="animation-delay:-2.22s;animation-duration:1.80s"><ellipse cx="278" cy="254.5" rx="6.5" ry="3.75" fill="#000" opacity=".45"/>
+      <rect x="271" y="245" width="10" height="7" fill="url(#knobBody)"/>
+      <ellipse cx="276" cy="252" rx="5" ry="2.25" fill="url(#knobBody)"/>
+      <ellipse cx="276" cy="245" rx="5" ry="2.25" fill="url(#chrome)" stroke="#3d4443" stroke-width=".6"/></g><g class="kb" style="animation-delay:-2.59s;animation-duration:2.15s"><ellipse cx="274" cy="276.5" rx="9.5" ry="5.1" fill="#000" opacity=".45"/>
+      <rect x="264" y="265" width="16" height="9" fill="url(#knobBody)"/>
+      <ellipse cx="272" cy="274" rx="8" ry="3.6" fill="url(#knobBody)"/>
+      <ellipse cx="272" cy="265" rx="8" ry="3.6" fill="url(#chrome)" stroke="#3d4443" stroke-width=".6"/></g><g class="kb" style="animation-delay:-2.96s;animation-duration:1.10s"><ellipse cx="306" cy="264.5" rx="7.5" ry="4.2" fill="#000" opacity=".45"/>
+      <rect x="298" y="255" width="12" height="7" fill="url(#knobBody)"/>
+      <ellipse cx="304" cy="262" rx="6" ry="2.7" fill="url(#knobBody)"/>
+      <ellipse cx="304" cy="255" rx="6" ry="2.7" fill="url(#chrome)" stroke="#3d4443" stroke-width=".6"/></g><g class="kb" style="animation-delay:-3.33s;animation-duration:1.45s"><ellipse cx="302" cy="286.5" rx="10.5" ry="5.55" fill="#000" opacity=".45"/>
+      <rect x="291" y="273" width="18" height="11" fill="url(#knobBody)"/>
+      <ellipse cx="300" cy="284" rx="9" ry="4.05" fill="url(#knobBody)"/>
+      <ellipse cx="300" cy="273" rx="9" ry="4.05" fill="url(#chrome)" stroke="#3d4443" stroke-width=".6"/></g><g class="kb" style="animation-delay:-3.70s;animation-duration:1.80s"><ellipse cx="328" cy="272.5" rx="6.5" ry="3.75" fill="#000" opacity=".45"/>
+      <rect x="321" y="264" width="10" height="6" fill="url(#knobBody)"/>
+      <ellipse cx="326" cy="270" rx="5" ry="2.25" fill="url(#knobBody)"/>
+      <ellipse cx="326" cy="264" rx="5" ry="2.25" fill="url(#chrome)" stroke="#3d4443" stroke-width=".6"/></g>
+        <g class="tog"><ellipse cx="258" cy="280" rx="4" ry="2" fill="#262b2a"/><path d="M258 279L251 270" stroke="url(#chromeV)" stroke-width="2.4" stroke-linecap="round"/><circle cx="251" cy="270" r="2.2" fill="url(#chrome)"/></g>
+        <circle class="lamp2" cx="246" cy="270" r="0" fill="#5a3b34"/>
+        <circle class="lamp2" cx="314" cy="290" r="2.4" fill="#5a3b34"/><circle class="lamp2" cx="282" cy="290" r="2.4" fill="#5a3b34"/>
+        <circle cx="234" cy="295" r="1.8" fill="url(#rivet)" stroke="#3a2e1e" stroke-width=".6"/><circle cx="250" cy="295" r="1.8" fill="url(#rivet)" stroke="#3a2e1e" stroke-width=".6"/><circle cx="266" cy="295" r="1.8" fill="url(#rivet)" stroke="#3a2e1e" stroke-width=".6"/><circle cx="282" cy="295" r="1.8" fill="url(#rivet)" stroke="#3a2e1e" stroke-width=".6"/><circle cx="298" cy="295" r="1.8" fill="url(#rivet)" stroke="#3a2e1e" stroke-width=".6"/><circle cx="314" cy="295" r="1.8" fill="url(#rivet)" stroke="#3a2e1e" stroke-width=".6"/><circle cx="330" cy="295" r="1.8" fill="url(#rivet)" stroke="#3a2e1e" stroke-width=".6"/><circle cx="346" cy="295" r="1.8" fill="url(#rivet)" stroke="#3a2e1e" stroke-width=".6"/><circle cx="362" cy="295" r="1.8" fill="url(#rivet)" stroke="#3a2e1e" stroke-width=".6"/>
+        <g id="bigknob">
+          <ellipse cx="350" cy="252" rx="14" ry="6.5" fill="#000" opacity=".4" transform="translate(2 2)"/>
+          <ellipse cx="350" cy="252" rx="14" ry="6.5" fill="url(#chrome)" stroke="#3d4443" stroke-width="1"/>
+          <ellipse cx="350" cy="251" rx="5" ry="2.3" fill="#5c6462"/><g transform="translate(350 251) scale(1 .46)"><line class="dptr" x1="0" y1="0" x2="12" y2="0" stroke="#d9343f" stroke-width="2" stroke-linecap="round"/></g>
+          <g class="kn-knurl"><ellipse cx="346" cy="286.5" rx="10.5" ry="5.55" fill="#000" opacity=".45"/>
+      <rect x="335" y="274" width="18" height="10" fill="url(#knobBody)"/>
+      <ellipse cx="344" cy="284" rx="9" ry="4.05" fill="url(#knobBody)"/>
+      <ellipse cx="344" cy="274" rx="9" ry="4.05" fill="url(#chrome)" stroke="#3d4443" stroke-width=".6"/></g>
+          <ellipse class="knurl" cx="344" cy="274" rx="10.2" ry="4.6" fill="none" stroke="#1a1d1c" stroke-width="2.2" stroke-dasharray="1.4 1.2"/><g transform="translate(344 274) scale(1 .45)"><line class="kptr" x1="0" y1="0" x2="0" y2="-8" stroke="#2a2f2e" stroke-width="2" stroke-linecap="round"/></g>
+          <circle cx="364" cy="278" r="3.2" fill="#ff5a6e" class="lamp" stroke="#2a1a1a" stroke-width="1"/>
+        </g>
+        <!-- front lip + lower box -->
+        <rect x="208" y="302" width="184" height="12" fill="url(#bronze)" stroke="#3a2e1e" stroke-width="2" filter="url(#aged)"/>
+        <rect x="208" y="302" width="184" height="2" fill="#c8b48a" opacity=".55"/>
+        <rect x="208" y="314" width="184" height="84" fill="url(#bronze)" stroke="#3a2e1e" stroke-width="3" filter="url(#aged)"/><path d="M209.5 396.5V315.5H390.5" fill="none" stroke="#f3dfb2" stroke-opacity=".4" stroke-width="1.4"/><path d="M390.5 315.5V396.5H209.5" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="1.4"/>
+        <rect x="222" y="326" width="156" height="62" fill="url(#bronzeIn)" stroke="#4a3b26" stroke-width="2" filter="url(#aged)"/>
+        <rect x="223" y="327" width="154" height="2" fill="#000" opacity=".25"/>
+        <g class="valve" style="--o:262px 358px">
+      <circle cx="263.5" cy="366" r="11" fill="#000" opacity=".35"/>
+      <circle cx="262" cy="364" r="11" fill="url(#bronzeDisc)" stroke="#3a2e1e" stroke-width="1"/>
+      <circle cx="255" cy="357" r="1.3" fill="#d8c8a4"/><circle cx="269" cy="357" r="1.3" fill="#d8c8a4"/><circle cx="255" cy="371" r="1.3" fill="#d8c8a4"/><circle cx="269" cy="371" r="1.3" fill="#d8c8a4"/>
+      <circle cx="262" cy="364" r="5" fill="#7d8486"/>
+      <g class="h" style="animation-delay:-2.20s"><rect x="259.5" y="351" width="5" height="13" rx="2" fill="url(#chromeV)"/>
+      <rect x="254" y="347" width="16" height="5" rx="2.5" fill="url(#chromeV)" stroke="#4b4f50" stroke-width=".8"/></g>
+      <path d="M259 367h6l-1 9h-4z" fill="url(#chromeV)"/>
+    </g><g class="valve" style="--o:300px 358px">
+      <circle cx="301.5" cy="366" r="11" fill="#000" opacity=".35"/>
+      <circle cx="300" cy="364" r="11" fill="url(#bronzeDisc)" stroke="#3a2e1e" stroke-width="1"/>
+      <circle cx="293" cy="357" r="1.3" fill="#d8c8a4"/><circle cx="307" cy="357" r="1.3" fill="#d8c8a4"/><circle cx="293" cy="371" r="1.3" fill="#d8c8a4"/><circle cx="307" cy="371" r="1.3" fill="#d8c8a4"/>
+      <circle cx="300" cy="364" r="5" fill="#7d8486"/>
+      <g class="h" style="animation-delay:-2.75s"><rect x="297.5" y="351" width="5" height="13" rx="2" fill="url(#chromeV)"/>
+      <rect x="292" y="347" width="16" height="5" rx="2.5" fill="url(#chromeV)" stroke="#4b4f50" stroke-width=".8"/></g>
+      <path d="M297 367h6l-1 9h-4z" fill="url(#chromeV)"/>
+    </g><g class="valve" style="--o:338px 358px">
+      <circle cx="339.5" cy="366" r="11" fill="#000" opacity=".35"/>
+      <circle cx="338" cy="364" r="11" fill="url(#bronzeDisc)" stroke="#3a2e1e" stroke-width="1"/>
+      <circle cx="331" cy="357" r="1.3" fill="#d8c8a4"/><circle cx="345" cy="357" r="1.3" fill="#d8c8a4"/><circle cx="331" cy="371" r="1.3" fill="#d8c8a4"/><circle cx="345" cy="371" r="1.3" fill="#d8c8a4"/>
+      <circle cx="338" cy="364" r="5" fill="#7d8486"/>
+      <g class="h" style="animation-delay:-3.30s"><rect x="335.5" y="351" width="5" height="13" rx="2" fill="url(#chromeV)"/>
+      <rect x="330" y="347" width="16" height="5" rx="2.5" fill="url(#chromeV)" stroke="#4b4f50" stroke-width=".8"/></g>
+      <path d="M335 367h6l-1 9h-4z" fill="url(#chromeV)"/>
+    </g>
+      </g>
+      </svg>
+      <div class="artctl" role="group" aria-label="Machine controls">
+        <button class="chip hotchip" type="button" id="b-power" aria-pressed="false">Power on</button>
+        <button class="chip" type="button" id="pause" aria-pressed="false">Pause animations</button>
+      </div>
+      <p class="arttip" id="artmsg" aria-live="polite">Our real art piece "does nothing," so we wired this one up. Tap the machine or the Power on button to switch it on.</p>
+    </div>
+  </div>
+  <p class="chalkline"><span aria-hidden="true">Σ (friends + game day) = Dr. PhilGoods</span><span class="sr">The sum of friends plus game day equals Dr. PhilGoods.</span></p>
+</section>
+
+<section class="band" id="specials" aria-labelledby="h-specials">
+  <div class="wrap">
+    <h2 id="h-specials">Today's experiment</h2>
+    <p>Every day has its own drink special, and domestic beers are $2.50 from 11am to 7pm, every single day. Pick a day to see what's on.</p>
+    <div class="tabs" role="tablist" aria-label="Day of the week" id="tabs"></div>
+    <div class="pooltable"><span class="rail rl" aria-hidden="true"></span><span class="rail rr" aria-hidden="true"></span><div class="tdeco" aria-hidden="true"><span class="dm" style="left:12.5%;top:13px"></span><span class="dm" style="left:12.5%;top:calc(100% - 13px)"></span><span class="dm" style="left:25%;top:13px"></span><span class="dm" style="left:25%;top:calc(100% - 13px)"></span><span class="dm" style="left:37.5%;top:13px"></span><span class="dm" style="left:37.5%;top:calc(100% - 13px)"></span><span class="dm" style="left:62.5%;top:13px"></span><span class="dm" style="left:62.5%;top:calc(100% - 13px)"></span><span class="dm" style="left:75%;top:13px"></span><span class="dm" style="left:75%;top:calc(100% - 13px)"></span><span class="dm" style="left:87.5%;top:13px"></span><span class="dm" style="left:87.5%;top:calc(100% - 13px)"></span><span class="dm" style="left:13px;top:25%"></span><span class="dm" style="left:calc(100% - 13px);top:25%"></span><span class="dm" style="left:13px;top:50%"></span><span class="dm" style="left:calc(100% - 13px);top:50%"></span><span class="dm" style="left:13px;top:75%"></span><span class="dm" style="left:calc(100% - 13px);top:75%"></span><span class="pk" style="left:0%;top:0%"></span><span class="pk" style="left:100%;top:0%"></span><span class="pk" style="left:0%;top:100%"></span><span class="pk" style="left:100%;top:100%"></span><span class="pk mid" style="left:50%;top:0%"></span><span class="pk mid" style="left:50%;top:100%"></span></div><div class="panel" role="tabpanel" id="day-panel" tabindex="0"></div></div>
+  </div>
+</section>
+
+<section class="band" id="menu" aria-labelledby="h-menu" style="padding-top:0">
+  <div class="wrap">
+    <h2 id="h-menu">The menu</h2>
+    <p>Everything we serve, with prices. Dine in, or take it to go (to-go orders add $2.00 where noted). Call <a href="tel:+19547816209">(954) 781-6209</a> to order.</p>
+    <nav class="mjump" aria-label="Menu sections"><a href="#m-salads">Salads</a><a href="#m-appetizers">Appetizers</a><a href="#m-wings">Wings</a><a href="#m-philly">Philly sandwiches</a><a href="#m-plates">Plates</a><a href="#m-sandwiches">Sandwiches</a><a href="#m-happy-hour">Happy hour</a></nav>
+    <div class="msearch">
+      <label for="mq">Search the menu</label>
+      <div class="mqrow"><input id="mq" type="search" placeholder="Try wings, bacon, shrimp…" autocomplete="off"><button class="btn ghost2" type="button" id="mqclear">Clear</button></div>
+      <p id="mqcount" class="mqcount" aria-live="polite"></p>
+    </div>
+    <div class="mgrid"><section class="mcard" id="m-salads" aria-labelledby="mh-salads"><h3 id="mh-salads">Salads</h3><ul class="mlist"><li class="mi"><div class="mrow"><span class="mn">House Salad</span><span class="dots" aria-hidden="true"></span><span class="pr">$10.99</span></div><p class=md>Served with your choice of Ranch, Honey Mustard, Blue Cheese, Oil &amp; Vinegar, or Italian dressing.</p></li><li class="mi"><div class="mrow"><span class="mn">Philly Salad</span><span class="dots" aria-hidden="true"></span><span class="pr">$15.99</span></div><p class=md>Our House Salad topped with grilled Philly steak.</p></li><li class="mi"><div class="mrow"><span class="mn">Grilled Chicken or Crispy Salad</span><span class="dots" aria-hidden="true"></span><span class="pr">$15.99</span></div><p class=md>Our House Salad topped with grilled or fried chicken breast.</p></li></ul><ul class=mnotes><li>Additional dressing $1.00</li><li>All to-go orders add $2.00</li></ul></section><section class="mcard" id="m-appetizers" aria-labelledby="mh-appetizers"><h3 id="mh-appetizers">Appetizers</h3><ul class="mlist"><li class="mi"><div class="mrow"><span class="mn">Breaded Jalapeños (6 pcs)</span><span class="dots" aria-hidden="true"></span><span class="pr">$8.99</span></div><p class=md>With cream cheese and dipping sauce.</p></li><li class="mi"><div class="mrow"><span class="mn">Coconut Fried Shrimp (8 pcs)</span><span class="dots" aria-hidden="true"></span><span class="pr">$11.99</span></div></li><li class="mi"><div class="mrow"><span class="mn">Buffalo Fried Shrimp or Fried Shrimp (8 pcs)</span><span class="dots" aria-hidden="true"></span><span class="pr">$11.99</span></div></li><li class="mi"><div class="mrow"><span class="mn">Fried Chicken Fingers (5 pcs)</span><span class="dots" aria-hidden="true"></span><span class="pr">$11.99</span></div><p class=md>Served with French fries or tater tots.</p></li><li class="mi"><div class="mrow"><span class="mn">Small Basket of Fries</span><span class="dots" aria-hidden="true"></span><span class="pr">$4.00</span></div><p class=md>Add gravy $1.00</p></li><li class="mi"><div class="mrow"><span class="mn">Large Basket of Fries</span><span class="dots" aria-hidden="true"></span><span class="pr">$6.99</span></div><p class=md>Add gravy $1.00</p></li><li class="mi"><div class="mrow"><span class="mn">Small Basket of Tater Tots</span><span class="dots" aria-hidden="true"></span><span class="pr">$4.99</span></div><p class=md>Add gravy $1.00</p></li><li class="mi"><div class="mrow"><span class="mn">Large Basket of Tater Tots</span><span class="dots" aria-hidden="true"></span><span class="pr">$8.99</span></div><p class=md>Add gravy $1.00</p></li><li class="mi"><div class="mrow"><span class="mn">Cheese Fries, Large</span><span class="dots" aria-hidden="true"></span><span class="pr">$8.99</span></div></li><li class="mi"><div class="mrow"><span class="mn">Onion Rings Basket with Dipping Sauce</span><span class="dots" aria-hidden="true"></span><span class="pr">$10.99</span></div></li><li class="mi"><div class="mrow"><span class="mn">Mozzarella Sticks (6 pcs)</span><span class="dots" aria-hidden="true"></span><span class="pr">$8.99</span></div></li><li class="mi"><div class="mrow"><span class="mn">Potato Skins with Cheese &amp; Bacon</span><span class="dots" aria-hidden="true"></span><span class="pr">$11.99</span></div><p class=md>And sour cream.</p></li><li class="mi"><div class="mrow"><span class="mn">Bowl of Chili with Cheese, Onion &amp; Crackers</span><span class="dots" aria-hidden="true"></span><span class="pr">$6.99</span></div></li><li class="mi"><div class="mrow"><span class="mn">Large Pretzel with Dipping Sauce</span><span class="dots" aria-hidden="true"></span><span class="pr">$6.00</span></div></li></ul></section><section class="mcard" id="m-wings" aria-labelledby="mh-wings"><h3 id="mh-wings">Wings, wings, wings</h3><ul class="mlist"><li class="mi"><div class="mrow"><span class="mn">10 Count</span><span class="dots" aria-hidden="true"></span><span class="pr">$13.99</span></div></li><li class="mi"><div class="mrow"><span class="mn">20 Count</span><span class="dots" aria-hidden="true"></span><span class="pr">$26.99</span></div></li><li class="mi"><div class="mrow"><span class="mn">50 Count</span><span class="dots" aria-hidden="true"></span><span class="pr">$66.99</span></div></li><li class="mi"><div class="mrow"><span class="mn">Extra Blue Cheese or Ranch</span><span class="dots" aria-hidden="true"></span><span class="pr">$1.00</span></div></li><li class="mi"><div class="mrow"><span class="mn">Extra Celery</span><span class="dots" aria-hidden="true"></span><span class="pr">$1.00</span></div></li><li class="mi"><div class="mrow"><span class="mn">Multiple Flavors</span><span class="dots" aria-hidden="true"></span><span class="pr">$1.00 each</span></div></li></ul><ul class=mnotes><li><strong>Monday wings special, 4 to 9pm: $4.99</strong> with the purchase of a drink. Dine-in only, no takeout.</li><li><strong>Tuesday to Friday wings special, 1 to 6pm: $5.99</strong> with crisp celery and your choice of dip, with the purchase of a beverage. Dine-in only.</li><li>Flavors: Mild, Buffalo, Hot, Extra Hot, BBQ, Garlic, Teriyaki, Honey or Lemon Pepper. Served with blue cheese or ranch and celery sticks.</li><li>All to-go orders add $2.00</li></ul></section><section class="mcard philly" id="m-philly" aria-labelledby="mh-philly"><h3 id="mh-philly">Traditional Philly sandwiches</h3>
+<p class="md">Served on a 9" Amoroso roll.</p>
+<ol class="steps">
+<li><b>Choose your meat:</b> ½ lb steak or chicken <span class="pr">$12.99</span><span class="md">Add 4 oz of meat $4.99</span></li>
+<li><b>With or without onions</b></li>
+<li><b>Choose your cheese:</b> Provolone, White American or Swiss <span class="md">Always free on Philly sandwiches</span></li>
+<li><b>Grill-ins, add $1 each:</b> banana peppers, sweet peppers, sliced jalapeño peppers, minced garlic, grilled mushrooms, pizza sauce</li>
+</ol>
+<ul class="mnotes"><li>Add bacon $3.00</li><li>Add small fries or tater tots $4.00</li></ul></section><section class="mcard" id="m-plates" aria-labelledby="mh-plates"><h3 id="mh-plates">Plates</h3><ul class="mlist"><li class="mi"><div class="mrow"><span class="mn">Chicken Plate</span><span class="dots" aria-hidden="true"></span><span class="pr">$14.99</span></div><p class=md>8 oz chicken breast topped with bacon and cheese, with green beans or broccoli and French fries or tater tots. Choice of cheese: American, Swiss or Provolone.</p></li><li class="mi"><div class="mrow"><span class="mn">Chicken Nuggets</span><span class="dots" aria-hidden="true"></span><span class="pr">$11.99</span></div><p class=md>14 nuggets and sauce with French fries or tater tots.</p></li><li class="mi"><div class="mrow"><span class="mn">Loaded Tater Tots or French Fries</span><span class="dots" aria-hidden="true"></span><span class="pr">$11.99</span></div><p class=md>Tater tots or fries topped with BBQ burger, mixed cheese and onions.</p></li><li class="mi"><div class="mrow"><span class="mn">Quesadilla: Cheese, Steak or Chicken</span><span class="dots" aria-hidden="true"></span><span class="pr">$11.99</span></div><p class=md>Green peppers, mushrooms, onions and mixed cheese, with sour cream and salsa.</p></li></ul></section><section class="mcard" id="m-sandwiches" aria-labelledby="mh-sandwiches"><h3 id="mh-sandwiches">Sandwiches</h3><ul class="mlist"><li class="mi"><div class="mrow"><span class="mn">2 All Beef Hot Dogs</span><span class="dots" aria-hidden="true"></span><span class="pr">$10.99</span></div><p class=md>Served with fries or tater tots. Add chili $2.00 and/or cheese $1.00.</p></li><li class="mi"><div class="mrow"><span class="mn">Grilled Chicken Breast Sandwich</span><span class="dots" aria-hidden="true"></span><span class="pr">$11.99</span></div><p class=md>With lettuce and tomato. Blackened or grilled. Served with French fries. Add bacon $3.00. Choice of cheese (American, Swiss or Provolone) $1.00.</p></li><li class="mi"><div class="mrow"><span class="mn">Mahi-Mahi Sandwich</span><span class="dots" aria-hidden="true"></span><span class="pr"><abbr title="Market price">Market price</abbr></span></div><p class=md>8 oz, with lettuce and tomato. Blackened or grilled. Served with French fries or tater tots. Choice of cheese (American, Swiss or Provolone) $1.00.</p></li><li class="mi"><div class="mrow"><span class="mn">Grilled Cheese Sandwich</span><span class="dots" aria-hidden="true"></span><span class="pr">$9.99</span></div><p class=md>Served with French fries. Add tomato $1.00, add bacon $3.00.</p></li><li class="mi"><div class="mrow"><span class="mn">BLT</span><span class="dots" aria-hidden="true"></span><span class="pr">$10.99</span></div><p class=md>Served with French fries or tater tots.</p></li><li class="mi"><div class="mrow"><span class="mn">Prime Hamburger</span><span class="dots" aria-hidden="true"></span><span class="pr">$11.99</span></div><p class=md>Lettuce, tomato and your choice of cheese: American, Swiss or Provolone. Served with French fries or tater tots. Add bacon $3.00.</p></li><li class="mi"><div class="mrow"><span class="mn">3 Sliders with Cheese</span><span class="dots" aria-hidden="true"></span><span class="pr">$11.99</span></div><p class=md>Served with French fries or tater tots.</p></li></ul><ul class=mnotes><li>Substitute tater tots $2.00</li><li>Substitute onion rings $3.00</li></ul></section><section class="mcard hh" id="m-happy-hour" aria-labelledby="mh-hh"><h3 id="mh-hh">Happy hour, 11am to 7pm</h3>
+<p class="hhsub">7 days a week</p>
+<p class="hhbig">Domestic bottles <span class="pr">$2.50</span></p>
+<p class="md">Bud Light, Budweiser and Coors Light.</p>
+<h4>Our favorites</h4>
+<ul class="mnotes"><li>Barefoot Cuvée (splits)</li><li>El Jimador Tequila</li><li>Capitan Tequila</li><li>Margaritas</li><li>Copper Ridge wines: White Zinfandel, Pinot Grigio, Chardonnay, Merlot, Cabernet</li><li>Fireball and Jägermeister specials, <span class="pr">$3.25</span> all day Wednesday</li></ul>
+<p class="hhto">All liquor and beer available to go!</p></section></div>
+    <p class="advisory">Consuming raw or undercooked meats, poultry, seafood, shellfish, or eggs may increase your risk of foodborne illness, especially if you have certain medical conditions. Prices and availability may change; please ask your server.</p>
+    <div class="lab">
+      <div style="flex:1 1 240px"><h3 style="margin:0">Can't decide?</h3><p style="margin:0">Let the lab mix a menu item with today's drink special.</p></div>
+      <button class="btn hot" type="button" id="mix">Run the experiment</button>
+      <output id="result" aria-live="polite"></output>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="games" aria-labelledby="h-games" style="background:var(--card);border-block:2px solid var(--line)">
+  <div class="wrap">
+    <h2 id="h-games">Lab equipment &amp; game nights</h2>
+    <ul class="gear">
+      <li><b>30+ TVs</b>Every game, every angle. Sound is kept from carrying across the room, so you hear your game, not the one next to it.</li>
+      <li><b>NFL Sunday Ticket</b>Every Sunday game on DirecTV. Pair it with a bucket special.</li>
+      <li><b>Pool &amp; darts</b>Pool tables and dart boards ready for a friendly match.</li>
+      <li><b>Easy to visit</b>Handicap accessible, organized and clean. Family run, neighborly service.</li>
+      <li><b>Tiki Hut patio</b>Have a drink out back on our patio seating area under the Tiki Hut.</li>
+      <li><b>Every big game</b>NFL Thursday, Sunday and Monday Night Football, college football, MLB and NHL. Call <a href="tel:+19547816209">(954) 781-6209</a> to confirm which games are on tonight.</li>
+    </ul>
+    <div class="events">
+      <div class="ev"><span class="when">7:00 PM</span><h3>Bingo night</h3><p>Every Tuesday</p></div>
+      <div class="ev"><span class="when">8:30 PM</span><h3>Poker night</h3><p>Every Wednesday and Friday, hosted by Fabian Forero</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="visit" aria-labelledby="h-visit">
+  <div class="wrap">
+    <h2 id="h-visit">Visit the lab</h2>
+    <figure class="front">
+      <div class="vbox">
+        <video id="storefront" controls muted loop playsinline preload="auto" width="1280" height="720"
+          poster="media/storefront-poster.jpg" aria-describedby="front-desc">
+          <source src="media/storefront.mp4" type="video/mp4">
+          <track kind="captions" src="media/storefront-descriptions.vtt" srclang="en" label="Scene descriptions (English)">
+          <track kind="descriptions" src="media/storefront-descriptions.vtt" srclang="en" label="Audio description text (English)">
+          <p>Your browser can't play this video. <a href="media/storefront.mp4">Download the storefront video (MP4)</a>.</p>
+        </video>
+      </div>
+      <figcaption>
+        <h3>This is the front of our building</h3>
+        <p>Look for the big yellow Dr. PhilGoods sign on the green roof.</p>
+        <p id="front-desc" class="sr">Video description: a short, silent video that plays on repeat. It shows a white painted brick building with a green metal roof and white barn-style front doors. On the roof is a big yellow sign that reads "Dr. PhilGoods, Laboratory Bar &amp; Grill," with an American flag flying above it and palm trees behind.</p>
+        <div class="vctl">
+          <button class="btn hot" type="button" id="vplay">Play video</button>
+          <button class="btn ghost2" type="button" id="vcc" aria-pressed="false">Show scene captions</button>
+        </div>
+      </figcaption>
+    </figure>
+    <div class="visit">
+      <div>
+        <h3>Find us</h3>
+        <address>4251 North Dixie Highway<br>Deerfield Beach, FL 33064<br><span style="font-size:17px;color:var(--soft)">Near Dixie Highway and 42nd Street</span></address>
+        <p><a class="btn hot" href="https://www.google.com/maps/search/?api=1&amp;query=4251+North+Dixie+Highway+Deerfield+Beach+FL">Open directions in Google Maps<span class="sr"> (opens map site)</span></a></p>
+      </div>
+      <div>
+        <h3>Hours &amp; contact</h3>
+        <dl>
+          <dt>Hours</dt><dd>Every day, 11am to 2am</dd>
+          <dt>Phone</dt><dd><a href="tel:+19547816209">(954) 781-6209</a></dd>
+          <dt>Instagram</dt><dd><a class="social" id="ig" href="https://www.instagram.com/dr.philgoods/" rel="noopener" aria-label="Dr. PhilGoods on Instagram (opens Instagram)"><img src="media/instagram-glyph.png" alt="" width="34" height="34"><span class="social-fb">@dr.philgoods</span></a></dd>
+        </dl>
+        <p>Dine-in specials need the purchase of a beverage. Call ahead for big groups or game-day questions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band a11y" id="accessibility" aria-labelledby="h-a11y">
+  <div class="wrap">
+    <h2 id="h-a11y">Accessibility statement</h2>
+    <p>Dr. PhilGoods wants everyone to be able to use this website and enjoy our bar. This site is designed to meet the Web Content Accessibility Guidelines (WCAG) 2.1, Level AA. It works with a keyboard and screen readers, supports browser zoom and text resizing, uses high-contrast colors, and stops motion when your device asks for reduced motion. Videos have no sound, can be paused at any time with a large Pause button, do not play on their own when your device asks for reduced motion, and come with a written description and optional scene captions.</p>
+    <p>If anything on this site is hard to use, or you need menu or specials information in another format, please call us at <a href="tel:+19547816209">(954) 781-6209</a> and we will help right away. Our building is handicap accessible.</p>
+    <p style="color:var(--soft);font-size:16px">Statement last reviewed: <span id="reviewed">November 2026</span>.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p style="margin:0">© <span id="yr">2026</span> Dr. PhilGoods Laboratory Bar &amp; Grill · 4251 N Dixie Hwy, Deerfield Beach, FL</p>
+    <p style="margin:0"><a href="#accessibility">Accessibility</a> · <a href="tel:+19547816209">(954) 781-6209</a></p>
+  </div>
+</footer>
+
+<script>
+{
+const DAYS=[
+ {d:'Sunday',s:'Sun',big:'Buckets',lead:'Bucket specials all day and night',items:[['$14','Domestic beer bucket'],['$18','Imported beer bucket'],['All day','NFL Sunday Ticket on 30+ TVs']],drinks:['a $14 domestic bucket','an $18 imported bucket']},
+ {d:'Monday',s:'Mon',big:'$3',lead:"Tito's and Smirnoff Raspberry, all day and night",items:[["$3","Tito's"],['$3','Smirnoff Raspberry']],drinks:["a $3 Tito's",'a $3 Smirnoff Raspberry']},
+ {d:'Tuesday',s:'Tue',big:'$4 · $3',lead:'Hennessy and Deep Eddy Sweet Tea, all day and night',items:[['$4','Hennessy'],['$3','Deep Eddy Sweet Tea'],['7:00 PM','Bingo night']],drinks:['a $4 Hennessy','a $3 Deep Eddy Sweet Tea']},
+ {d:'Wednesday',s:'Wed',big:'$3.25 shots',lead:'Fireball and Jägermeister, all day Wednesday',items:[['$3.25','Fireball'],['$3.25','Jägermeister'],['8:30 PM','Poker night']],drinks:['a $3.25 Fireball','a $3.25 Jäger']},
+ {d:'Thursday',s:'Thu',big:'$4 · $3',lead:'Jameson and Captain Morgan, all day and night',items:[['$4','Jameson Irish Whiskey'],['$3','Captain Morgan']],drinks:['a $4 Jameson','a $3 Captain Morgan']},
+ {d:'Friday',s:'Fri',big:'$4 Jack',lead:'Jack Daniels, Jack Fire and Jack Honey, all day and night',items:[['$4','Jack Daniels, Jack Fire or Jack Honey'],['8:30 PM','Poker night']],drinks:['a $4 Jack Daniels','a $4 Jack Fire','a $4 Jack Honey']},
+ {d:'Saturday',s:'Sat',big:'$3',lead:'Jose Cuervo, all day and night',items:[['$3','Jose Cuervo']],drinks:['a $3 Jose Cuervo']}
+];
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// Florida time
+let today=new Date().getDay(),hour=new Date().getHours();
+try{const p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'long',hour:'numeric',hourCycle:'h23'}).formatToParts(new Date());
+ const wd=p.find(x=>x.type==='weekday').value;today=DAYS.findIndex(x=>x.d===wd);hour=parseInt(p.find(x=>x.type==='hour').value,10)%24;}catch(e){}
+const open=hour>=11||hour<2;
+const st=document.getElementById('status');
+st.querySelector('span:last-child').textContent=open?'Open now · every day 11am to 2am':'Closed now · opens at 11am';
+if(!open)st.querySelector('.dot').classList.add('closed');
+
+// Day tabs (ARIA tabs pattern)
+const tabs=document.getElementById('tabs'),panel=document.getElementById('day-panel');
+let cur=today;
+tabs.innerHTML=DAYS.map((x,i)=>`<button class="tab" role="tab" type="button" id="tab-${i}" aria-controls="day-panel" aria-selected="false" tabindex="-1"><span aria-hidden="true">${x.s}</span><span class="sr">${x.d}</span>${i===today?'<span class="today">Today</span>':''}</button>`).join('');
+const tabEls=[...tabs.children];
+function show(i,focus){
+ cur=i;tabEls.forEach((t,j)=>{t.setAttribute('aria-selected',j===i);t.tabIndex=j===i?0:-1});
+ if(focus)tabEls[i].focus();
+ panel.setAttribute('aria-labelledby','tab-'+i);
+ const x=DAYS[i],wings=i>=2&&i<=5;
+ const extra=[['11am to 7pm','Happy hour: $2.50 domestic bottles','Every day']].concat(i===1?[['4 to 9pm','$4.99 wings special','Dine-in only, with the purchase of a drink. No takeout.']]:[]).concat(wings?[['1 to 6pm','$5.99 wings with crisp celery and your choice of dip','Dine-in only, with the purchase of a beverage']]:[]);
+ panel.innerHTML=`<div><h3>${esc(x.d)}${i===today?' (today)':''}</h3><p class="big">${esc(x.big)}</p><p class="lead">${esc(x.lead)}</p><ul class="list" style="margin-top:16px">${x.items.map(r=>`<li><span class="t">${esc(r[0])}</span><span>${esc(r[1])}</span></li>`).join('')}</ul></div>
+ <div><h3>Also on ${esc(x.d)}</h3><ul class="list">${extra.map(r=>`<li><span class="t">${esc(r[0])}</span><span>${esc(r[1])}</span><span class="tag">${esc(r[2])}</span></li>`).join('')}</ul></div>`;
+}
+tabEls.forEach((t,i)=>{t.addEventListener('click',()=>show(i,false))});
+tabs.addEventListener('keydown',e=>{
+ const k=e.key;let n=null;
+ if(k==='ArrowRight')n=(cur+1)%7;else if(k==='ArrowLeft')n=(cur+6)%7;else if(k==='Home')n=0;else if(k==='End')n=6;
+ if(n!==null){e.preventDefault();show(n,true)}
+});
+show(today,false);
+
+// Menu search
+const mq=document.getElementById('mq'),mqc=document.getElementById('mqcount'),cards=[...document.querySelectorAll('.mcard')];
+function filt(){
+ const q=mq.value.trim().toLowerCase();let n=0;
+ cards.forEach(c=>{const items=[...c.querySelectorAll('.mi,.steps li,.mnotes li')];const title=c.querySelector('h3').textContent.toLowerCase();let any=false;
+  items.forEach(li=>{const hit=!q||title.includes(q)||li.textContent.toLowerCase().includes(q);li.hidden=!hit;if(hit){any=true;if(q)n++}});
+  c.hidden=!!q&&!any&&!title.includes(q)});
+ mqc.textContent=q?(n?n+' result'+(n===1?'':'s')+' for "'+mq.value.trim()+'".':'Nothing on the menu matches "'+mq.value.trim()+'". Try another word.'):'';
+}
+mq.addEventListener('input',filt);
+document.getElementById('mqclear').addEventListener('click',()=>{mq.value='';filt();mq.focus()});
+
+// Randomizer
+const res=document.getElementById('result'),MI=[...document.querySelectorAll('.mi')].map(li=>[li.querySelector('.mn').textContent,li.querySelector('.pr').textContent]).filter(x=>!/count|extra|multiple|basket of|small|large/i.test(x[0]));
+document.getElementById('mix').addEventListener('click',()=>{
+ const f=MI[Math.floor(Math.random()*MI.length)],dl=DAYS[today].drinks,d=dl[Math.floor(Math.random()*dl.length)];
+ res.textContent=`Result: ${f[0]} (${f[1]}) + ${d}. Experiment successful!`;
+});
+
+
+// Interactive art piece: one power switch
+const art=document.getElementById('art'),msg=document.getElementById('artmsg'),bp=document.getElementById('b-power');
+const cl=document.getElementById('cham-left'),cr=document.getElementById('cham-right');
+const COLORS=['#a24cf0','#2fd98a','#3ab4ff','#ffab3d','#ff4d5e'],OFF='#3d2552';
+let ci=0,timer=null,held=false;
+const setC=()=>{cl.setAttribute('fill',COLORS[ci]);cr.setAttribute('fill',COLORS[(ci+2)%COLORS.length])};
+const stopCycle=()=>{clearInterval(timer);timer=null};
+const startCycle=()=>{stopCycle();if(held||rm)return;timer=setInterval(()=>{ci=(ci+1)%COLORS.length;setC()},1800)};
+const smil=()=>{try{(art.classList.contains('on')&&!held&&!rm)?art.unpauseAnimations():art.pauseAnimations()}catch(e){}};
+function power(){
+ const d=DAYS[today],on=art.classList.toggle('on');
+ bp.setAttribute('aria-pressed',on);bp.textContent=on?'Power off':'Power on';
+ if(on){ci=0;setC();startCycle();msg.textContent='Machine on! The tanks are bubbling and changing colors, and smoke is puffing from the pipes, and the knobs are turning. Today\'s experiment ('+d.d+'): '+d.lead+'.'}
+ else{stopCycle();cl.setAttribute('fill',OFF);cr.setAttribute('fill',OFF);msg.textContent='Machine off.'}
+}
+art.querySelector('.machine').addEventListener('click',power);bp.addEventListener('click',power);
+art.addEventListener('click',()=>setTimeout(smil,0));bp.addEventListener('click',()=>setTimeout(smil,0));setTimeout(smil,0);
+
+// Pause animation (WCAG 2.2.2)
+const pb=document.getElementById('pause'),fl=document.getElementById('flask');
+const rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(rm)pb.style.visibility='hidden';
+pb.addEventListener('click',()=>{held=!held;fl.classList.toggle('paused',held);pb.setAttribute('aria-pressed',held);pb.textContent=held?'Play animations':'Pause animations';if(held)stopCycle();else if(art.classList.contains('on'))startCycle();smil()});
+
+
+// Storefront video: big accessible controls (native controls stay on too)
+const v=document.getElementById('storefront'),vp=document.getElementById('vplay'),vc=document.getElementById('vcc');
+const sync=()=>{vp.textContent=v.paused?(v.ended?'Replay video':'Play video'):'Pause video'};
+vp.addEventListener('click',()=>{if(v.paused){const p=v.play();if(p&&p.catch)p.catch(()=>{})}else v.pause()});
+['play','pause','ended'].forEach(ev=>v.addEventListener(ev,sync));
+// Autoplay + loop, unless the visitor's device asks for reduced motion (WCAG 2.2.2 / 2.3.3)
+if(!rm){const p=v.play();if(p&&p.catch)p.catch(()=>sync())}
+sync();
+vc.addEventListener('click',()=>{const t=[...v.textTracks].find(x=>x.kind==='captions');if(!t)return;
+ const on=t.mode!=='showing';t.mode=on?'showing':'hidden';vc.setAttribute('aria-pressed',on);vc.textContent=on?'Hide scene captions':'Show scene captions'});
+
+// Chalk writing: fill only the open parts of the board, never behind text or the machine
+const EQS=['E = mc²','PV = nRT','ΔS ≥ 0','λ = h/p','∇·E = ρ/ε₀','F = ma','η = 1 − T₂/T₁','Q = ΔU + W','P₁V₁ = P₂V₂','∂U/∂t','iħ ∂ψ/∂t = Ĥψ','ΔG < 0','⟨φ|ψ⟩','BLT = B + L + T','Dogs = 2 × beef','Wings = heat + sauce','Philly = ½ lb + Σ toppings','Fries ∨ Tots','Q₁/T₁ = Q₂/T₂','∮ B·dl = μ₀I','v = λf','Beer = cold²','a² + b² = c²','KE = ½mv²','e^(iπ) + 1 = 0','∫ cheese dx'];
+const field=document.getElementById('chalkfield'),heroEl=document.getElementById('top');
+function layoutChalk(){
+ field.textContent='';
+ const hb=heroEl.getBoundingClientRect(),P=12,rel=r=>({l:r.left-hb.left,t:r.top-hb.top,r:r.right-hb.left,b:r.bottom-hb.top});
+ const prot=[...document.querySelectorAll('.intro,.neon,#art,.artctl,#artmsg,.chalkline')].map(e=>e.getBoundingClientRect()).filter(r=>r.width&&r.height).map(rel);
+ // graph in the corner: keep only if it is clear
+ const g=document.querySelector('.chalkbg .ck');
+ if(g){g.style.visibility='visible';const r=rel(g.getBoundingClientRect());const bad=r.l<4||r.t<4||r.r>hb.width-4||prot.some(q=>r.l<q.r+P&&r.r>q.l-P&&r.t<q.b+P&&r.b>q.t-P);g.style.visibility=bad?'hidden':'visible';if(!bad)prot.push(r)}
+ let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+ const placed=[];let n=0,row=0;
+ for(let y=10;y<hb.height-30;y+=40,row++){
+  for(let x=8+(row%2?60:0);x<hb.width-40;x+=130){
+   const sp=document.createElement('span');sp.textContent=EQS[(n++)%EQS.length];
+   sp.style.fontSize=(19+Math.round(rnd()*5))+'px';sp.style.left=(x+rnd()*14)+'px';sp.style.top=(y+rnd()*10)+'px';
+   field.appendChild(sp);const r=rel(sp.getBoundingClientRect());
+   const bad=r.r>hb.width-6||r.b>hb.height-6||prot.some(q=>r.l<q.r+P&&r.r>q.l-P&&r.t<q.b+P&&r.b>q.t-P)||placed.some(q=>r.l<q.r+14&&r.r>q.l-14&&r.t<q.b+6&&r.b>q.t-6);
+   if(bad)sp.remove();else placed.push(r);
+  }
+ }
+}
+let ct;addEventListener('resize',()=>{clearTimeout(ct);ct=setTimeout(layoutChalk,120)});
+layoutChalk();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layoutChalk);addEventListener('load',layoutChalk);
+// Instagram icon: show the official glyph if it's been added to media/, otherwise keep the text link
+{const ig=document.getElementById('ig'),im=ig&&ig.querySelector('img');if(im){const ok=()=>{if(im.naturalWidth)ig.classList.add('has-icon')};if(im.complete)ok();else im.addEventListener('load',ok)}}
+document.getElementById('yr').textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>
