@@ -208,12 +208,12 @@ box-shadow:inset 0 0 0 1px #082418,inset 0 0 60px rgba(0,0,0,.4)}
 .front,.satmap{margin:0}
 .front figcaption,.satmap figcaption{margin-top:16px}
 .vbox{border:10px solid var(--frame);box-shadow:inset 0 0 0 2px #a8853f,0 10px 30px rgba(0,0,0,.5);border-radius:6px;background:#000;line-height:0}
-.vbox video{width:100%;height:auto;aspect-ratio:16/9;display:block}
+.vbox img{width:100%;height:auto;aspect-ratio:16/9;display:block;object-fit:cover}
+#front-desc.shown{margin:0 0 12px;color:var(--soft)}
 .front figcaption p{margin:0 0 12px}
 .vctl{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
 .btn.ghost2{border-color:var(--tang);color:var(--ink);background:transparent}
 .btn.ghost2[aria-pressed=true]{background:rgba(232,184,92,.2)}
-video::cue{background:rgba(0,0,0,.85);color:#fff;font-size:1.05em}
 
 .visit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px}
 .visit address{font-style:normal;font-size:20px}
@@ -434,7 +434,7 @@ background:rgba(6,18,13,.55);border:2px solid rgba(255,209,102,.7);text-shadow:0
   <div class="chalkfield" id="chalkfield" aria-hidden="true"></div>
     <div class="wrap">
     <div class="intro">
-      <p class="status" id="status"><span class="dot" aria-hidden="true"></span><span>Open every day, 11am to 2am</span></p>
+      <div class="status" id="status"><span class="dot" aria-hidden="true"></span><span>Open every day, 11am to 2am</span></div>
       <h1 id="h-title">Dr. PhilGoods Laboratory Bar &amp; Grill</h1>
       <p>A neighborly sports bar and grill, run by a local family. Over 30 TVs, NFL Sunday Ticket, a Tiki Hut patio, cold drinks, hot wings and a new experiment on special every day of the week.</p>
       <div class="btns">
@@ -534,21 +534,19 @@ background:rgba(6,18,13,.55);border:2px solid rgba(255,209,102,.7);text-shadow:0
     <div class="spots">
     <figure class="front">
       <div class="vbox">
-        <video id="storefront" controls muted loop playsinline preload="none" width="1280" height="720"
-          data-poster="media/storefront-poster.webp" data-poster-sm="media/storefront-poster-sm.webp" aria-describedby="front-desc">
-          <source src="media/storefront.mp4" type="video/mp4">
-          <track kind="captions" src="media/storefront-descriptions.vtt" srclang="en" label="Scene descriptions (English)">
-          <track kind="descriptions" src="media/storefront-descriptions.vtt" srclang="en" label="Audio description text (English)">
-          <p>Your browser can't play this video. <a href="media/storefront.mp4">Download the storefront video (MP4)</a>.</p>
-        </video>
+        <picture id="storefront">
+          <source id="stSm" type="image/avif" media="(prefers-reduced-motion: no-preference) and (max-width: 700px)" data-srcset="media/storefront-sm.avif" srcset="media/storefront-sm.avif">
+          <source id="stLg" type="image/avif" media="(prefers-reduced-motion: no-preference)" data-srcset="media/storefront.avif" srcset="media/storefront.avif">
+          <img id="stImg" src="media/storefront-poster.webp" srcset="media/storefront-poster-sm.webp 640w, media/storefront-poster.webp 1280w" sizes="(max-width:760px) 92vw, 600px" width="1280" height="720" loading="lazy" decoding="async" alt="The front of Dr. PhilGoods: a white brick building with a green roof and a big yellow Dr. PhilGoods sign" aria-describedby="front-desc">
+        </picture>
       </div>
       <figcaption>
         <h3>This is the front of our building</h3>
         <p>Look for the big yellow Dr. PhilGoods sign on the green roof.</p>
-        <p id="front-desc" class="sr">Video description: a short, silent video that plays on repeat. It shows a white painted brick building with a green metal roof and white barn-style front doors. On the roof is a big yellow sign that reads "Dr. PhilGoods, Laboratory Bar &amp; Grill," with an American flag flying above it and palm trees behind.</p>
+        <p id="front-desc" class="sr">Description: a short looping clip of the front of the bar. It shows a white painted brick building with a green metal roof and white barn-style front doors. On the roof is a big yellow sign that reads "Dr. PhilGoods, Laboratory Bar &amp; Grill," with an American flag flying above it and palm trees behind.</p>
         <div class="vctl">
-          <button class="btn hot" type="button" id="vplay">Play video</button>
-          <button class="btn ghost2" type="button" id="vcc" aria-pressed="false">Show scene captions</button>
+          <button class="btn hot" type="button" id="vplay" aria-pressed="false">Pause animation</button>
+          <button class="btn ghost2" type="button" id="vcc" aria-expanded="false" aria-controls="front-desc">Show description</button>
         </div>
       </figcaption>
     </figure>
@@ -583,7 +581,7 @@ background:rgba(6,18,13,.55);border:2px solid rgba(255,209,102,.7);text-shadow:0
 <section class="band a11y" id="accessibility" aria-labelledby="h-a11y">
   <div class="wrap">
     <h2 id="h-a11y">Accessibility statement</h2>
-    <p>Dr. PhilGoods wants everyone to be able to use this website and enjoy our bar. This site is designed to meet the Web Content Accessibility Guidelines (WCAG) 2.1, Level AA. It works with a keyboard and screen readers, supports browser zoom and text resizing, uses high-contrast colors, and stops motion when your device asks for reduced motion. Videos have no sound, can be paused at any time with a large Pause button, do not play on their own when your device asks for reduced motion, and come with a written description and optional scene captions.</p>
+    <p>Dr. PhilGoods wants everyone to be able to use this website and enjoy our bar. This site is designed to meet the Web Content Accessibility Guidelines (WCAG) 2.1, Level AA. It works with a keyboard and screen readers, supports browser zoom and text resizing, uses high-contrast colors, and stops motion when your device asks for reduced motion. Moving pictures, like the looping clip of our storefront, have no sound, can be paused at any time with a large Pause button, stay still when your device asks for reduced motion, and come with a written description you can show on screen.</p>
     <p>If anything on this site is hard to use, or you need menu or specials information in another format, please call us at <a href="tel:+1-954-781-6209">(954) 781-6209</a> and we will help right away. Our building is handicap accessible.</p>
     <p style="color:var(--soft);font-size:16px">Statement last reviewed: <span id="reviewed">November 2026</span>.</p>
   </div>
@@ -732,23 +730,16 @@ if(rm)pb.style.visibility='hidden';
 pb.addEventListener('click',()=>{held=!held;fl.classList.toggle('paused',held);pb.setAttribute('aria-pressed',held);pb.textContent=held?'Play animations':'Pause animations';if(held)stopCycle();else if(art.classList.contains('on'))startCycle();smil()});
 
 
-// Storefront video: big accessible controls (native controls stay on too)
-const v=document.getElementById('storefront'),vp=document.getElementById('vplay'),vc=document.getElementById('vcc');
-const sync=()=>{vp.textContent=v.paused?(v.ended?'Replay video':'Play video'):'Pause video'};
-vp.addEventListener('click',()=>{if(v.paused){const p=v.play();if(p&&p.catch)p.catch(()=>{})}else v.pause()});
-['play','pause','ended'].forEach(ev=>v.addEventListener(ev,sync));
-// Autoplay + loop, unless the visitor's device asks for reduced motion (WCAG 2.2.2 / 2.3.3)
-// Only load/decode the video near the screen; play while visible, pause offscreen (saves battery + CPU)
-let userPaused=false;
-vp.addEventListener('click',()=>{userPaused=!v.paused});
-const setPoster=()=>{if(!v.poster&&v.dataset.poster)v.poster=(innerWidth<700?v.dataset.posterSm:v.dataset.poster)};
-if('IntersectionObserver' in window){
- new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){setPoster();if(v.preload==='none')v.preload='auto'}},{rootMargin:'800px 0px'}).observe(v);
- new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){if(!rm&&!userPaused){const p=v.play();if(p&&p.catch)p.catch(()=>sync())}}else if(!v.paused)v.pause()})},{threshold:.15}).observe(v);
-}else{setPoster();v.preload='auto';if(!rm){const p=v.play();if(p&&p.catch)p.catch(()=>sync())}}
-sync();
-vc.addEventListener('click',()=>{const t=[...v.textTracks].find(x=>x.kind==='captions');if(!t)return;
- const on=t.mode!=='showing';t.mode=on?'showing':'hidden';vc.setAttribute('aria-pressed',on);vc.textContent=on?'Hide scene captions':'Show scene captions'});
+
+// Storefront clip: an animated image (not a video element), with a pause control (WCAG 2.2.2) and a visible description toggle
+const stImg=document.getElementById('stImg'),stSrc=[...document.querySelectorAll('#storefront source')],vp=document.getElementById('vplay'),vc=document.getElementById('vcc'),fd=document.getElementById('front-desc');
+let stPaused=false;
+const stSync=()=>{const anim=/\.avif/.test(stImg.currentSrc||'');vp.hidden=!(anim||stPaused);vp.textContent=stPaused?'Play animation':'Pause animation';vp.setAttribute('aria-pressed',stPaused)};
+stImg.addEventListener('load',stSync);
+vp.addEventListener('click',()=>{stPaused=!stPaused;stSrc.forEach(x=>{if(stPaused)x.removeAttribute('srcset');else x.setAttribute('srcset',x.dataset.srcset)});stSync()});
+if(rm)vp.hidden=true;
+vc.addEventListener('click',()=>{const on=fd.classList.contains('sr');fd.classList.toggle('sr',!on);fd.classList.toggle('shown',on);vc.setAttribute('aria-expanded',on);vc.textContent=on?'Hide description':'Show description'});
+stSync();
 
 // Home links: go to the very top of the page (above the header on phones) and move focus to the main heading
 document.querySelectorAll('a.tohome').forEach(l=>l.addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:rm?'auto':'smooth'});const h=document.getElementById('h-title');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}}));
