@@ -51,8 +51,9 @@ header.top{position:sticky;top:0;z-index:5;background:rgba(9,17,14,.96);color:va
 .bar{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:10px max(5vw,16px)}
 .brand{color:#c9485a;text-shadow:0 0 4px rgba(255,90,110,.25);transition:color .25s,text-shadow .25s;text-decoration:none;font:900 28px/1 "Big Shoulders Display",Impact,sans-serif;display:flex;align-items:center;gap:10px;min-height:44px}
 .brand svg{width:34px;height:34px;filter:none;transform-origin:30% 90%;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
-.brand:hover,.brand:focus-visible{color:#fff4f5;text-shadow:0 0 4px #ff5a6e,0 0 10px #ff5a6e,0 0 22px rgba(255,42,69,.85),0 0 40px rgba(255,42,69,.5)}
-.brand:hover svg,.brand:focus-visible svg{transform:translateY(-6px) rotate(-22deg)}
+.brand{cursor:default}
+.brand:hover{color:#fff4f5;text-shadow:0 0 4px #ff5a6e,0 0 10px #ff5a6e,0 0 22px rgba(255,42,69,.85),0 0 40px rgba(255,42,69,.5)}
+.brand:hover svg{transform:translateY(-6px) rotate(-22deg)}
 nav ul{display:flex;flex-wrap:wrap;gap:4px;list-style:none;margin:0;padding:0}
 nav a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;font-weight:700}
 nav a:hover{background:rgba(232,184,92,.16)}
@@ -195,7 +196,8 @@ box-shadow:inset 0 0 0 1px #082418,inset 0 0 60px rgba(0,0,0,.4)}
 /* equipment */
 .gear{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;list-style:none;padding:0;margin:24px 0 0}
 .gear li{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:20px}
-.gear b{display:block;font:900 30px/1.1 "Big Shoulders Display",Impact,sans-serif;color:var(--cobalt);margin-bottom:6px}
+.gear h3{display:block;font:900 30px/1.1 "Big Shoulders Display",Impact,sans-serif;color:var(--cobalt);margin:0 0 6px;letter-spacing:0;text-transform:none}
+.gear p{margin:0}
 .events{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:24px}
 .ev{background:var(--hero);border:2px solid var(--line);color:var(--ink);border-radius:16px;padding:24px;display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-items:center}
 .ev .when{grid-row:span 2;font:900 44px/1 "Big Shoulders Display",Impact,sans-serif;color:#ffd166;text-align:center;white-space:nowrap}
@@ -288,14 +290,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 .tracker{position:relative;margin:14px 0 0;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .tracker[hidden]{display:none}
 .trk{display:flex;gap:6px;padding:8px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);box-shadow:inset 0 1px 3px rgba(0,0,0,.6)}
-.mb{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;font:700 9px/1 system-ui,sans-serif;color:#111;border:1.5px dashed rgba(238,241,234,.28);background:transparent;position:relative}
+.mb{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;font:700 11px/1 system-ui,sans-serif;color:#111;border:1.5px dashed rgba(238,241,234,.28);background:transparent;position:relative}
 .mb span{color:#b6c5bc}
 .mb.got{border:0;background:var(--c);box-shadow:inset -3px -4px 6px rgba(0,0,0,.4),inset 2px 2px 3px rgba(255,255,255,.35),0 1px 2px rgba(0,0,0,.5)}
 .mb.got.st{background:linear-gradient(180deg,#f6f3ea 0 24%,var(--c) 24% 76%,#f6f3ea 76%)}
 .mb.got span{opacity:1;color:#111;background:#fbf8ef;border-radius:50%;width:12px;height:12px;display:grid;place-items:center}
 .mb.got{animation:pop .35s ease-out}@keyframes pop{0%{transform:scale(.3)}70%{transform:scale(1.2)}100%{transform:scale(1)}}
 
-@media(max-width:700px){.tracker{gap:4px}.trk{gap:2px;padding:4px 5px}.mb{width:17px;height:17px;font-size:7px;border-width:1px}.mb.got span{width:9px;height:9px}}
+@media(max-width:700px){.tracker{gap:4px}.trk{gap:2px;padding:4px 5px}.mb{width:20px;height:20px;font-size:10px;border-width:1px}.mb.got span{width:12px;height:12px}}
 .tbtns{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;justify-content:flex-end;margin-left:auto}
 #poolRack[hidden],#poolPlace[hidden]{display:none}
 @media(max-width:700px){.tbtns{width:100%;justify-content:space-between}#poolStatus{width:100%;order:-1}}
@@ -401,10 +403,10 @@ background:rgba(6,18,13,.55);border:2px solid rgba(255,209,102,.7);text-shadow:0
 
 <header class="top">
   <div class="bar">
-    <a class="brand" href="#top" aria-label="Dr. PhilGoods home">
+    <div class="brand">
       <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9 8h20l-2 28H11z" fill="#e8b85c" stroke="#f6ead8" stroke-width="2"/><path d="M8 4c4-2 7 1 10-1s7 2 12 0v7H8z" fill="#fff4e0"/><path d="M29 14h4a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-5" fill="none" stroke="#f6ead8" stroke-width="2.5"/></svg>
       Dr. PhilGoods
-    </a>
+    </div>
     <nav aria-label="Main">
       <ul>
         <li><a href="#top" class="tohome">Home</a></li>
@@ -451,7 +453,7 @@ background:rgba(6,18,13,.55);border:2px solid rgba(255,209,102,.7);text-shadow:0
       </div>
       <p class="arttip" id="artmsg" aria-live="polite">Can't decide what to order? Tap the machine or press <strong>Run the experiment</strong> and the lab will pair a menu item with today's drink special.</p>
       <div class="labres empty" id="labres">
-        <p class="lrk" id="lrk">Lab result</p>
+        <div class="lrk" id="lrk">Lab result</div>
         <p class="lrv"><span class="lrin" id="lrIn"><span class="lrwait">Press Run the experiment and your pairing appears here.</span></span></p>
         <a class="lrfind" id="lrFind" href="#menu">Find it on the menu</a>
       </div>
@@ -497,13 +499,13 @@ background:rgba(6,18,13,.55);border:2px solid rgba(255,209,102,.7);text-shadow:0
 <li><b>Choose your cheese:</b> Provolone, White American or Swiss <span class="md">Always free on Philly sandwiches</span></li>
 <li><b>Grill-ins, add $1 each:</b> banana peppers, sweet peppers, sliced jalapeño peppers, minced garlic, grilled mushrooms, pizza sauce</li>
 </ol>
-<ul class="mnotes"><li>Add bacon $3.00</li><li>Add small fries or tater tots $4.00</li></ul></section><section class="mcard" id="m-plates" aria-labelledby="mh-plates"><h3 id="mh-plates">Plates</h3><ul class="mlist"><li class="mi"><div class="mrow"><span class="mn">Chicken Plate</span><span class="dots" aria-hidden="true"></span><span class="pr">$14.99</span></div><p class=md>8 oz chicken breast topped with bacon and cheese, with green beans or broccoli and French fries or tater tots. Choice of cheese: American, Swiss or Provolone.</p></li><li class="mi"><div class="mrow"><span class="mn">Chicken Nuggets</span><span class="dots" aria-hidden="true"></span><span class="pr">$11.99</span></div><p class=md>14 nuggets and sauce with French fries or tater tots.</p></li><li class="mi"><div class="mrow"><span class="mn">Loaded Tater Tots or French Fries</span><span class="dots" aria-hidden="true"></span><span class="pr">$11.99</span></div><p class=md>Tater tots or fries topped with BBQ burger, mixed cheese and onions.</p></li><li class="mi"><div class="mrow"><span class="mn">Quesadilla: Cheese, Steak or Chicken</span><span class="dots" aria-hidden="true"></span><span class="pr">$11.99</span></div><p class=md>Green peppers, mushrooms, onions and mixed cheese, with sour cream and salsa.</p></li></ul></section><section class="mcard" id="m-sandwiches" aria-labelledby="mh-sandwiches"><h3 id="mh-sandwiches">Sandwiches</h3><ul class="mlist"><li class="mi"><div class="mrow"><span class="mn">2 All Beef Hot Dogs</span><span class="dots" aria-hidden="true"></span><span class="pr">$10.99</span></div><p class=md>Served with fries or tater tots. Add chili $2.00 and/or cheese $1.00.</p></li><li class="mi"><div class="mrow"><span class="mn">Grilled Chicken Breast Sandwich</span><span class="dots" aria-hidden="true"></span><span class="pr">$11.99</span></div><p class=md>With lettuce and tomato. Blackened or grilled. Served with French fries. Add bacon $3.00. Choice of cheese (American, Swiss or Provolone) $1.00.</p></li><li class="mi"><div class="mrow"><span class="mn">Mahi-Mahi Sandwich</span><span class="dots" aria-hidden="true"></span><span class="pr"><abbr title="Market price">Market price</abbr></span></div><p class=md>8 oz, with lettuce and tomato. Blackened or grilled. Served with French fries or tater tots. Choice of cheese (American, Swiss or Provolone) $1.00.</p></li><li class="mi"><div class="mrow"><span class="mn">Grilled Cheese Sandwich</span><span class="dots" aria-hidden="true"></span><span class="pr">$9.99</span></div><p class=md>Served with French fries. Add tomato $1.00, add bacon $3.00.</p></li><li class="mi"><div class="mrow"><span class="mn">BLT</span><span class="dots" aria-hidden="true"></span><span class="pr">$10.99</span></div><p class=md>Served with French fries or tater tots.</p></li><li class="mi"><div class="mrow"><span class="mn">Prime Hamburger</span><span class="dots" aria-hidden="true"></span><span class="pr">$11.99</span></div><p class=md>Lettuce, tomato and your choice of cheese: American, Swiss or Provolone. Served with French fries or tater tots. Add bacon $3.00.</p></li><li class="mi"><div class="mrow"><span class="mn">3 Sliders with Cheese</span><span class="dots" aria-hidden="true"></span><span class="pr">$11.99</span></div><p class=md>Served with French fries or tater tots.</p></li></ul><ul class=mnotes><li>Substitute tater tots $2.00</li><li>Substitute onion rings $3.00</li></ul></section><section class="mcard hh" id="m-happy-hour" aria-labelledby="mh-hh"><h3 id="mh-hh">Happy hour, 11am to 7pm</h3>
-<p class="hhsub">7 days a week</p>
-<p class="hhbig">Domestic bottles <span class="pr">$2.50</span></p>
+<ul class="mnotes"><li>Add bacon $3.00</li><li>Add small fries or tater tots $4.00</li></ul></section><section class="mcard" id="m-plates" aria-labelledby="mh-plates"><h3 id="mh-plates">Plates</h3><ul class="mlist"><li class="mi"><div class="mrow"><span class="mn">Chicken Plate</span><span class="dots" aria-hidden="true"></span><span class="pr">$14.99</span></div><p class=md>8 oz chicken breast topped with bacon and cheese, with green beans or broccoli and French fries or tater tots. Choice of cheese: American, Swiss or Provolone.</p></li><li class="mi"><div class="mrow"><span class="mn">Chicken Nuggets</span><span class="dots" aria-hidden="true"></span><span class="pr">$11.99</span></div><p class=md>14 nuggets and sauce with French fries or tater tots.</p></li><li class="mi"><div class="mrow"><span class="mn">Loaded Tater Tots or French Fries</span><span class="dots" aria-hidden="true"></span><span class="pr">$11.99</span></div><p class=md>Tater tots or fries topped with BBQ burger, mixed cheese and onions.</p></li><li class="mi"><div class="mrow"><span class="mn">Quesadilla: Cheese, Steak or Chicken</span><span class="dots" aria-hidden="true"></span><span class="pr">$11.99</span></div><p class=md>Green peppers, mushrooms, onions and mixed cheese, with sour cream and salsa.</p></li></ul></section><section class="mcard" id="m-sandwiches" aria-labelledby="mh-sandwiches"><h3 id="mh-sandwiches">Sandwiches</h3><ul class="mlist"><li class="mi"><div class="mrow"><span class="mn">2 All Beef Hot Dogs</span><span class="dots" aria-hidden="true"></span><span class="pr">$10.99</span></div><p class=md>Served with fries or tater tots. Add chili $2.00 and/or cheese $1.00.</p></li><li class="mi"><div class="mrow"><span class="mn">Grilled Chicken Breast Sandwich</span><span class="dots" aria-hidden="true"></span><span class="pr">$11.99</span></div><p class=md>With lettuce and tomato. Blackened or grilled. Served with French fries. Add bacon $3.00. Choice of cheese (American, Swiss or Provolone) $1.00.</p></li><li class="mi"><div class="mrow"><span class="mn">Mahi-Mahi Sandwich</span><span class="dots" aria-hidden="true"></span><span class="pr">Market price</span></div><p class=md>8 oz, with lettuce and tomato. Blackened or grilled. Served with French fries or tater tots. Choice of cheese (American, Swiss or Provolone) $1.00.</p></li><li class="mi"><div class="mrow"><span class="mn">Grilled Cheese Sandwich</span><span class="dots" aria-hidden="true"></span><span class="pr">$9.99</span></div><p class=md>Served with French fries. Add tomato $1.00, add bacon $3.00.</p></li><li class="mi"><div class="mrow"><span class="mn">BLT</span><span class="dots" aria-hidden="true"></span><span class="pr">$10.99</span></div><p class=md>Served with French fries or tater tots.</p></li><li class="mi"><div class="mrow"><span class="mn">Prime Hamburger</span><span class="dots" aria-hidden="true"></span><span class="pr">$11.99</span></div><p class=md>Lettuce, tomato and your choice of cheese: American, Swiss or Provolone. Served with French fries or tater tots. Add bacon $3.00.</p></li><li class="mi"><div class="mrow"><span class="mn">3 Sliders with Cheese</span><span class="dots" aria-hidden="true"></span><span class="pr">$11.99</span></div><p class=md>Served with French fries or tater tots.</p></li></ul><ul class=mnotes><li>Substitute tater tots $2.00</li><li>Substitute onion rings $3.00</li></ul></section><section class="mcard hh" id="m-happy-hour" aria-labelledby="mh-hh"><h3 id="mh-hh">Happy hour, 11am to 7pm</h3>
+<div class="hhsub">7 days a week</div>
+<div class="hhbig">Domestic bottles <span class="pr">$2.50</span></div>
 <p class="md">Bud Light, Budweiser and Coors Light.</p>
 <h4>Our favorites</h4>
 <ul class="mnotes"><li>Barefoot Cuvée (splits)</li><li>El Jimador Tequila</li><li>Capitan Tequila</li><li>Margaritas</li><li>Copper Ridge wines: White Zinfandel, Pinot Grigio, Chardonnay, Merlot, Cabernet</li><li>Fireball and Jägermeister specials, <span class="pr">$3.25</span> all day Wednesday</li></ul>
-<p class="hhto">All liquor and beer available to go!</p></section></div>
+<div class="hhto">All liquor and beer available to go!</div></section></div>
     <p class="advisory">Consuming raw or undercooked meats, poultry, seafood, shellfish, or eggs may increase your risk of foodborne illness, especially if you have certain medical conditions. Prices and availability may change; please ask your server.</p>
   </div>
 </section>
@@ -512,12 +514,12 @@ background:rgba(6,18,13,.55);border:2px solid rgba(255,209,102,.7);text-shadow:0
   <div class="wrap">
     <h2 id="h-games">Lab equipment &amp; game nights</h2>
     <ul class="gear">
-      <li><b>30+ TVs</b>Every game, every angle. Sound is kept from carrying across the room, so you hear your game, not the one next to it.</li>
-      <li><b>NFL Sunday Ticket</b>Every Sunday game on DirecTV. Pair it with a bucket special.</li>
-      <li><b>Pool &amp; darts</b>Pool tables and dart boards ready for a friendly match.</li>
-      <li><b>Easy to visit</b>Handicap accessible, organized and clean. Family run, neighborly service.</li>
-      <li><b>Tiki Hut patio</b>Have a drink out back on our patio seating area under the Tiki Hut.</li>
-      <li><b>Every big game</b>NFL Thursday, Sunday and Monday Night Football, college football, MLB and NHL. Call <a href="tel:+19547816209">(954) 781-6209</a> to confirm which games are on tonight.</li>
+      <li><h3>30+ TVs</h3><p>Every game, every angle. Sound is kept from carrying across the room, so you hear your game, not the one next to it.</p></li>
+      <li><h3>NFL Sunday Ticket</h3><p>Every Sunday game on DirecTV. Pair it with a bucket special.</p></li>
+      <li><h3>Pool &amp; darts</h3><p>Pool tables and dart boards ready for a friendly match.</p></li>
+      <li><h3>Easy to visit</h3><p>Handicap accessible, organized and clean. Family run, neighborly service.</p></li>
+      <li><h3>Tiki Hut patio</h3><p>Have a drink out back on our patio seating area under the Tiki Hut.</p></li>
+      <li><h3>Every big game</h3><p>NFL Thursday, Sunday and Monday Night Football, college football, MLB and NHL. Call <a href="tel:+19547816209">(954) 781-6209</a> to confirm which games are on tonight.</p></li>
     </ul>
     <div class="events">
       <div class="ev"><span class="when">7:00 PM</span><h3>Bingo night</h3><p>Every Tuesday</p></div>
@@ -563,7 +565,7 @@ background:rgba(6,18,13,.55);border:2px solid rgba(255,209,102,.7);text-shadow:0
       <div>
         <h3>Find us</h3>
         <address>4251 North Dixie Highway<br>Deerfield Beach, FL 33064<br><span style="font-size:17px;color:var(--soft)">Near Dixie Highway and 42nd Street</span></address>
-        <p><a class="btn hot" href="https://www.google.com/maps/search/?api=1&amp;query=4251+North+Dixie+Highway+Deerfield+Beach+FL">Open directions in Google Maps<span class="sr"> (opens map site)</span></a></p>
+        <p><a class="btn hot" href="https://www.google.com/maps/dir/?api=1&amp;destination=4251+North+Dixie+Highway+Deerfield+Beach+FL">Open directions in Google Maps<span class="sr"> (opens map site)</span></a></p>
       </div>
       <div>
         <h3>Hours &amp; contact</h3>
@@ -637,7 +639,7 @@ function show(i,focus){
  panel.setAttribute('aria-labelledby','tab-'+i);
  const x=DAYS[i],wings=i>=2&&i<=5;
  const extra=[['11am to 7pm','Happy hour: $2.50 domestic bottles','Every day']].concat(i===1?[['4 to 9pm','$4.99 wings special','Dine-in only, with the purchase of a drink. No takeout.']]:[]).concat(wings?[['1 to 6pm','$5.99 wings with crisp celery and your choice of dip','Dine-in only, with the purchase of a beverage']]:[]);
- panel.innerHTML=`<div><h3>${esc(x.d)}${i===today?' (today)':''}</h3><p class="big">${esc(x.big)}</p><p class="lead">${esc(x.lead)}</p><ul class="list" style="margin-top:16px">${x.items.map(r=>`<li><span class="t">${esc(r[0])}</span><span>${esc(r[1])}</span></li>`).join('')}</ul></div>
+ panel.innerHTML=`<div><h3>${esc(x.d)}${i===today?' (today)':''}</h3><div class="big">${esc(x.big)}</div><div class="lead">${esc(x.lead)}</div><ul class="list" style="margin-top:16px">${x.items.map(r=>`<li><span class="t">${esc(r[0])}</span><span>${esc(r[1])}</span></li>`).join('')}</ul></div>
  <div><h3>Also on ${esc(x.d)}</h3><ul class="list">${extra.map(r=>`<li><span class="t">${esc(r[0])}</span><span>${esc(r[1])}</span><span class="tag">${esc(r[2])}</span></li>`).join('')}</ul></div>`;
 }
 tabEls.forEach((t,i)=>{t.addEventListener('click',()=>show(i,false))});
